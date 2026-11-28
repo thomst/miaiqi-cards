@@ -26,8 +26,12 @@ div.shop {
     }
 
     /* Set borders for rows and cells. */
-    & {
+    div.row {
         border-top: 2px solid #ccc;
+    }
+
+    div.row ~ div.row {
+        border-top: none;
     }
 
     div.row {
