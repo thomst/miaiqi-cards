@@ -12,26 +12,9 @@ from django.utils.html import strip_tags
 from miaiqi_cards.mail_retry import retry_on_temporary_error
 from miaiqi_cards.shop.invoices.epc_qr import EPCPayment
 from miaiqi_cards.shop.invoices.invoices import generate_invoice
-from miaiqi_cards.shop.invoices.models import InvoiceNumber
 from .models import Order
 
 CSS_PATH = Path(__file__).parent / 'static' / 'css' / 'order.css'
-
-
-def serialize_cart(cart):
-    return {
-        'items': [{
-            'product': str(item.product),
-            'quantity': item.quantity,
-            'unit_price': str(item.unit_price),
-            'total_price': str(item.total_price),
-        } for item in cart],
-        'summary': str(cart.summary()),
-        'discount_amount': str(cart.discount_amount()),
-        'tax': str(cart.tax()),
-        'shipping': str(cart.shipping()),
-        'total': str(cart.total()),
-    }
 
 
 def generate_email_content(order, qr_data_uri):

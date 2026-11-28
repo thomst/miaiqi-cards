@@ -290,8 +290,8 @@ class ShopCartSessionTests(TestCase):
         self.assertTrue(Cart(description_request).is_empty())
 
     @patch('miaiqi_cards.shop.views.send_order_email')
-    @patch('miaiqi_cards.shop.views.serialize_cart', side_effect=RuntimeError('snapshot failed'))
-    def test_checkout_is_rolled_back_if_order_creation_fails(self, serialize_cart, send_order_email):
+    @patch.object(Order, 'add_cart_data', side_effect=RuntimeError('snapshot failed'))
+    def test_checkout_is_rolled_back_if_order_creation_fails(self, add_cart_data, send_order_email):
         shop, request, cart = self.create_checkout()
 
         with self.captureOnCommitCallbacks(execute=True):

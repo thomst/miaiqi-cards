@@ -12,7 +12,7 @@ from miaiqi_cards.shop.invoices.epc_qr import EPCPayment
 from miaiqi_cards.shop.invoices.invoices import generate_invoice
 from miaiqi_cards.shop.models import Product
 from .models import Order
-from .orders import generate_email_content, send_order_email, serialize_cart
+from .orders import generate_email_content, send_order_email
 
 
 @override_settings(
@@ -38,16 +38,17 @@ class OrderEmailTests(TestCase):
             'postal_code': '10115',
         })
         self.assertTrue(address_form.is_valid())
-        self.order = Order.objects.create(
+        self.order = Order(
             cart_id=self.cart.cart.pk,
-            cart_data=serialize_cart(self.cart),
             invoice_number='TEST-2026-00001',
             email_address='customer@example.com',
             **address_form.cleaned_data,
         )
+        self.order.add_cart_data(self.cart)
+        self.order.save()
 
     def test_cart_snapshot_is_json_safe_and_preserves_order_values(self):
-        snapshot = json.loads(json.dumps(serialize_cart(self.cart)))
+        snapshot = json.loads(json.dumps(self.order.cart_data))
         self.assertEqual(snapshot['items'], [{
             'product': 'Order mail postcard',
             'quantity': 2,
@@ -74,10 +75,14 @@ class OrderEmailTests(TestCase):
             patch.object(self.cart, 'discount_amount', return_value=Decimal('1.25')),
             patch.object(self.cart, 'tax', return_value=Decimal('0.45')),
         ):
-            snapshot = serialize_cart(self.cart)
+            self.order.add_cart_data(self.cart)
 
-        self.assertEqual(snapshot['discount_amount'], '1.25')
-        self.assertEqual(snapshot['tax'], '0.45')
+        self.assertEqual(self.order.cart_data['discount_amount'], '1.25')
+        self.assertEqual(self.order.cart_data['tax'], '0.45')
+        self.order.save()
+        self.order.refresh_from_db()
+        self.assertEqual(self.order.cart_data['discount_amount'], '1.25')
+        self.assertEqual(self.order.cart_data['tax'], '0.45')
 
     @patch('miaiqi_cards.shop.invoices.epc_qr.EPCPayment.as_qr', autospec=True, side_effect=EPCPayment.as_qr)
     def test_html_body_contains_order_details_and_qr_code(self, qr_generator):

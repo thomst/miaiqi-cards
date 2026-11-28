@@ -4,7 +4,7 @@ from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.views.decorators.http import require_POST, require_GET
 from django.shortcuts import get_object_or_404
 from .order.models import Order
-from .order.orders import send_order_email, serialize_cart
+from .order.orders import send_order_email
 from .invoices.models import InvoiceNumber
 from .renderers import ShopRenderer
 from .models import ShopSection
@@ -81,9 +81,8 @@ def confirmation_view(request, shop_id):
             except CartException:
                 return HttpResponseBadRequest('The cart is empty.')
             else:
-                order = Order.objects.create(
+                order = Order(
                     cart_id=shop.cart.cart.pk,
-                    cart_data=serialize_cart(shop.cart),
                     invoice_number=InvoiceNumber.get_invoice_number(shop.cart.cart.pk),
                     first_name=address_form.cleaned_data['first_name'],
                     last_name=address_form.cleaned_data['last_name'],
@@ -92,6 +91,8 @@ def confirmation_view(request, shop_id):
                     postal_code=address_form.cleaned_data['postal_code'],
                     email_address=email_form.cleaned_data['email_address'],
                 )
+                order.add_cart_data(shop.cart)
+                order.save()
 
         transaction.on_commit(lambda: send_order_email.enqueue(order.pk))
         shop.confirmation_cart = shop.cart

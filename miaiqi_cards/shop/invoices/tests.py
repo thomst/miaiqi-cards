@@ -8,7 +8,6 @@ from miaiqi_cards.postcards.models import Postcard
 from miaiqi_cards.shop.forms import AddressForm
 from miaiqi_cards.shop.models import Product
 from miaiqi_cards.shop.order.models import Order
-from miaiqi_cards.shop.order.orders import serialize_cart
 from .invoices import generate_invoice
 from .models import InvoiceNumber
 
@@ -112,13 +111,15 @@ class InvoiceTests(TestCase):
     def create_order(self):
         cart = self.create_cart()
         cart.checkout()
-        return Order.objects.create(
+        order = Order(
             cart_id=cart.cart.pk,
-            cart_data=serialize_cart(cart),
             invoice_number='TEST-2026-00001',
             email_address='customer@example.com',
             **self.create_address(),
         )
+        order.add_cart_data(cart)
+        order.save()
+        return order
 
     @override_settings(
         INVOICE_RECIPIENT_NAME='Miaiqi Cards',

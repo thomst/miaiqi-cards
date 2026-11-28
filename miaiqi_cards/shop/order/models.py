@@ -11,3 +11,18 @@ class Order(models.Model):
     city = models.TextField()
     postal_code = models.TextField()
     email_address = models.EmailField(max_length=320)
+
+    def add_cart_data(self, cart):
+        self.cart_data = {
+            'items': [{
+                'product': str(item.product),
+                'quantity': item.quantity,
+                'unit_price': str(item.unit_price),
+                'total_price': str(item.total_price),
+            } for item in cart],
+            'summary': str(cart.summary()),
+            'discount_amount': str(cart.discount_amount()),
+            'tax': str(cart.tax()),
+            'shipping': str(cart.shipping()),
+            'total': str(cart.total()),
+        }
