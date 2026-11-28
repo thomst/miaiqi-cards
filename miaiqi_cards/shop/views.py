@@ -3,6 +3,7 @@ from django.db import transaction
 from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.views.decorators.http import require_POST, require_GET
 from django.shortcuts import get_object_or_404
+from django_q.tasks import async_task
 from .order.models import Order
 from .order.orders import send_order_email
 from .invoices.models import InvoiceNumber
@@ -94,7 +95,12 @@ def confirmation_view(request, shop_id):
                 order.add_cart_data(shop.cart)
                 order.save()
 
-        transaction.on_commit(lambda: send_order_email.enqueue(order.pk))
+        email_task = lambda: async_task(
+            send_order_email,
+            order.pk,
+            q_options={'ack_failure': True}
+        )
+        transaction.on_commit(email_task)
         shop.confirmation_cart = shop.cart
         return HttpResponse(shop.get_confirmation_html())
     else:

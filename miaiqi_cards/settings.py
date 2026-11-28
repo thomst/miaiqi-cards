@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_q',
     'cart',
     'compressor',
     'colorfield',
@@ -190,3 +191,12 @@ INVOICE_RECIPIENT_ADDRESS = os.environ.get('INVOICE_RECIPIENT_ADDRESS', '')
 INVOICE_UPLOAD_ADDRESS = os.environ.get('INVOICE_UPLOAD_ADDRESS', '')
 
 PAYMENT_REMITTANCE_PATTERN = 'MIAIQI-CARDS ORDER {order.invoice_number}'
+
+
+# Django-q2 setup. Using existing database.
+Q_CLUSTER = {
+    'name': 'miaiqi_cards',
+    'orm': 'default',
+    'timeout': 300,
+    'retry': 360,
+}

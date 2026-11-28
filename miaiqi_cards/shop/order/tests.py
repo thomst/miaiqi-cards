@@ -90,7 +90,7 @@ class OrderEmailTests(TestCase):
             street='Updated Street 2',
             email_address='updated@example.com',
         )
-        send_order_email.enqueue(self.order.pk)
+        send_order_email(self.order.pk)
 
         message = mail.outbox[0]
         self.assertEqual(message.to, ['updated@example.com'])
@@ -120,7 +120,7 @@ class OrderEmailTests(TestCase):
 
     @patch('miaiqi_cards.shop.order.orders.generate_invoice', wraps=generate_invoice)
     def test_invoice_pdf_is_attached(self, invoice_generator):
-        send_order_email.enqueue(self.order.pk)
+        send_order_email(self.order.pk)
 
         filename, content, mimetype = mail.outbox[0].attachments[0]
         self.assertEqual(filename, 'TEST-2026-00001.pdf')

@@ -2,7 +2,6 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
-from django.tasks import task
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 
@@ -27,7 +26,6 @@ def generate_email_content(order, qr_data_uri):
     })
 
 
-@task(takes_context=True)
 @retry_on_temporary_error
 def send_order_email(order_id):
     """Send the order details, EPC payment QR code and invoice PDF to the customer."""

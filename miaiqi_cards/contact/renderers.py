@@ -1,6 +1,8 @@
 import logging
 import smtplib
+from django.db import DatabaseError
 from django.template.loader import render_to_string
+from django_q.tasks import async_task
 from simple_page import renderers
 from . import forms
 from . import email
@@ -29,8 +31,8 @@ class ContactRenderer(renderers.SectionRenderer):
         if not form.is_valid():
             return self.get_form_html(form)
         try:
-            email.send_contact_mail.enqueue(**form.cleaned_data)
-        except (smtplib.SMTPException, OSError):
+            async_task(email.send_contact_mail, q_options={'ack_failure': True}, **form.cleaned_data)
+        except (smtplib.SMTPException, OSError, DatabaseError):
             logger.exception('Sending the contact mail failed.')
             form.add_error(None, 'Die Nachricht konnte nicht gesendet werden.')
             return self.get_form_html(form)

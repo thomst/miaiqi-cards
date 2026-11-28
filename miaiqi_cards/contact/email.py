@@ -1,12 +1,10 @@
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.core.mail import EmailMessage
-from django.tasks import task
 
 from miaiqi_cards.mail_retry import retry_on_temporary_error
 
 
-@task(takes_context=True)
 @retry_on_temporary_error
 def send_contact_mail(email_address, subject, body):
     """

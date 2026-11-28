@@ -9,6 +9,8 @@ from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.db import IntegrityError, transaction
 from django.contrib.contenttypes.models import ContentType
 from django.urls import reverse
+from django_q.models import OrmQ
+from django_q.signing import SignedPackage
 from cart.cart import Cart, CartException, InvalidDiscountError, MinimumOrderNotMet
 from cart.models import Cart as CartModel
 from .forms import AddressForm, EmailForm, LegalForm
@@ -17,6 +19,7 @@ from miaiqi_cards.website.models import MiaiqiCardsPage
 from simple_page.models import PageSection
 from .models import Product, ShopSection
 from .order.models import Order
+from .order.orders import send_order_email
 from .renderers import ShopRenderer
 from .views import confirmation_view, description_view, update_product
 
@@ -251,8 +254,21 @@ class ShopCartSessionTests(TestCase):
         cart.add(product, unit_price=product.price)
         return shop, request, cart
 
-    @patch('miaiqi_cards.shop.views.send_order_email')
-    def test_confirmation_cart_is_retained_until_a_new_order(self, send_order_email):
+    def test_confirmation_enqueues_order_in_django_q(self):
+        shop, request, cart = self.create_checkout()
+
+        with self.captureOnCommitCallbacks(execute=True):
+            response = confirmation_view(request, shop_id=shop.pk)
+
+        self.assertEqual(response.status_code, 200)
+        order = Order.objects.get(cart_id=cart.cart.pk)
+        queued = SignedPackage.loads(OrmQ.objects.get().payload)
+        self.assertEqual(queued['func'], send_order_email)
+        self.assertEqual(queued['args'], (order.pk,))
+        self.assertTrue(queued['ack_failure'])
+
+    @patch('miaiqi_cards.shop.views.async_task')
+    def test_confirmation_cart_is_retained_until_a_new_order(self, async_task):
         shop, request, cart = self.create_checkout()
         session = request.session
         checked_out_cart_id = cart.cart.pk
@@ -276,7 +292,9 @@ class ShopCartSessionTests(TestCase):
         self.assertEqual(order.street, 'Test Street 1')
         self.assertEqual(order.city, 'Test City')
         self.assertEqual(order.postal_code, '12345')
-        send_order_email.enqueue.assert_called_once_with(order.pk)
+        async_task.assert_called_once_with(
+            send_order_email, order.pk, q_options={'ack_failure': True},
+        )
 
         confirmation_request = RequestFactory().get('/shop/')
         confirmation_request.session = session
@@ -289,9 +307,9 @@ class ShopCartSessionTests(TestCase):
         self.assertNotIn(ShopRenderer.CONFIRMATION_CART_SESSION_KEY, session)
         self.assertTrue(Cart(description_request).is_empty())
 
-    @patch('miaiqi_cards.shop.views.send_order_email')
+    @patch('miaiqi_cards.shop.views.async_task')
     @patch.object(Order, 'add_cart_data', side_effect=RuntimeError('snapshot failed'))
-    def test_checkout_is_rolled_back_if_order_creation_fails(self, add_cart_data, send_order_email):
+    def test_checkout_is_rolled_back_if_order_creation_fails(self, add_cart_data, async_task):
         shop, request, cart = self.create_checkout()
 
         with self.captureOnCommitCallbacks(execute=True):
@@ -300,23 +318,23 @@ class ShopCartSessionTests(TestCase):
 
         self.assertFalse(CartModel.objects.get(pk=cart.cart.pk).checked_out)
         self.assertFalse(Order.objects.filter(cart_id=cart.cart.pk).exists())
-        send_order_email.enqueue.assert_not_called()
+        async_task.assert_not_called()
 
-    @patch('miaiqi_cards.shop.views.send_order_email')
-    def test_email_is_not_queued_when_outer_transaction_rolls_back(self, send_order_email):
+    @patch('miaiqi_cards.shop.views.async_task')
+    def test_email_is_not_queued_when_outer_transaction_rolls_back(self, async_task):
         shop, request, cart = self.create_checkout()
 
         with self.captureOnCommitCallbacks(execute=True) as callbacks:
             with self.assertRaisesRegex(RuntimeError, 'rollback'):
                 with transaction.atomic():
                     confirmation_view(request, shop_id=shop.pk)
-                    send_order_email.enqueue.assert_not_called()
+                    async_task.assert_not_called()
                     raise RuntimeError('rollback')
 
         self.assertEqual(callbacks, [])
         self.assertFalse(CartModel.objects.get(pk=cart.cart.pk).checked_out)
         self.assertFalse(Order.objects.filter(cart_id=cart.cart.pk).exists())
-        send_order_email.enqueue.assert_not_called()
+        async_task.assert_not_called()
 
     def test_checkout_reports_specific_cart_errors(self):
         shop, request, cart = self.create_checkout()

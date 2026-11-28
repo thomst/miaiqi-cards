@@ -1,10 +1,14 @@
+from ast import literal_eval
 from unittest.mock import patch
 
 from django.core import mail
-from django.tasks.base import TaskResultStatus
+from django.db import DatabaseError
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
+from django_q.conf import Conf
+from django_q.models import Schedule
 from simple_page import renderers
+from miaiqi_cards.mail_retry import MAX_ATTEMPTS
 from . import forms
 from . import models
 from .email import send_contact_mail
@@ -29,6 +33,7 @@ class ContactTests(TestCase):
         form = forms.ContactForm(dict(DATA, subject='Hello\nBcc: a@example.com'))
         self.assertIn('subject', form.errors)
 
+    @patch.object(Conf, 'SYNC', True)
     def test_submit_sends_mail_with_visitor_as_sender(self):
         response = self.client.post(self.url, DATA)
         self.assertContains(response, 'Thank you!')
@@ -48,17 +53,26 @@ class ContactTests(TestCase):
     @patch('django.core.mail.EmailMessage.send', side_effect=ConnectionRefusedError('connection refused'))
     def test_send_failure_is_logged_by_task(self, send):
         with self.assertLogs('miaiqi_cards.mail_retry', level='ERROR') as logs:
-            result = send_contact_mail.enqueue(**DATA)
-        self.assertEqual(result.status, TaskResultStatus.FAILED)
+            with self.assertRaises(ConnectionRefusedError):
+                send_contact_mail(**DATA, attempt=MAX_ATTEMPTS)
         self.assertIn('send_contact_mail', logs.output[0])
 
-        with self.assertLogs('miaiqi_cards.mail_retry', level='ERROR'):
+        with patch.object(Conf, 'SYNC', True), self.assertLogs('miaiqi_cards.mail_retry', level='WARNING'):
             response = self.client.post(self.url, DATA)
         self.assertContains(response, 'Thank you!')
+        scheduled = Schedule.objects.get()
+        self.assertEqual(literal_eval(scheduled.kwargs), {
+            **DATA, 'attempt': 2, 'q_options': {'ack_failure': True},
+        })
 
-    @patch('miaiqi_cards.contact.renderers.email.send_contact_mail')
+    @patch('miaiqi_cards.contact.renderers.async_task', side_effect=OSError('queue unavailable'))
     def test_enqueue_failure_shows_error(self, task):
-        task.enqueue.side_effect = OSError('queue unavailable')
+        with self.assertLogs('miaiqi_cards.contact.renderers', level='ERROR'):
+            response = self.client.post(self.url, DATA)
+        self.assertContains(response, 'konnte nicht gesendet werden')
+
+    @patch('miaiqi_cards.contact.renderers.async_task', side_effect=DatabaseError('database unavailable'))
+    def test_database_enqueue_failure_shows_error(self, task):
         with self.assertLogs('miaiqi_cards.contact.renderers', level='ERROR'):
             response = self.client.post(self.url, DATA)
         self.assertContains(response, 'konnte nicht gesendet werden')

@@ -4,6 +4,7 @@ import smtplib
 from datetime import timedelta
 
 from django.utils import timezone
+from django_q.tasks import schedule
 
 logger = logging.getLogger(__name__)
 MAX_ATTEMPTS = 5
@@ -22,36 +23,32 @@ def retry_on_temporary_error(func):
     if sending failed with a temporary error. Permanent errors and the error of
     the last attempt are raised as usual.
 
-    Use it below a task that takes the context:
+    Decorate a module-level function submitted to django_q.tasks.async_task:
 
-        @task(takes_context=True)
         @retry_on_temporary_error
         def send_something(...):
 
     The attempt number is passed to the task as the keyword argument 'attempt'.
     """
     @functools.wraps(func)
-    def wrapper(context, *args, attempt=1, **kwargs):
+    def wrapper(*args, attempt=1, **kwargs):
+        task_name = f'{func.__module__}.{func.__qualname__}'
         try:
             return func(*args, **kwargs)
         except Exception as error:
-            task = context.task_result.task
-            # Only a backend with deferred execution can delay the next attempt.
-            if (
-                not is_temporary(error)
-                or attempt >= MAX_ATTEMPTS
-                or not task.get_backend().supports_defer
-            ):
+            if not is_temporary(error) or attempt >= MAX_ATTEMPTS:
                 # The arguments are not logged: they contain personal data.
-                logger.exception('Task %s failed on attempt %s, giving up.', task.name, attempt)
+                logger.exception('Task %s failed on attempt %s, giving up.', task_name, attempt)
                 raise
             delay = timedelta(minutes=2 ** attempt)
+            schedule(
+                task_name, *args, attempt=attempt + 1,
+                next_run=timezone.now() + delay,
+                q_options={'ack_failure': True},
+                **kwargs,
+            )
             logger.warning(
                 'Task %s failed on attempt %s with a temporary error (%r), retrying in %s.',
-                task.name, attempt, error, delay,
+                task_name, attempt, error, delay,
             )
-            task.using(run_after=timezone.now() + delay).enqueue(*args, attempt=attempt + 1, **kwargs)
-
-    # Django inspects the signature for 'context'; hide the wrapped function.
-    del wrapper.__wrapped__
     return wrapper
