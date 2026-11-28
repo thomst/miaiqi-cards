@@ -268,46 +268,6 @@ class ShopCartSessionTests(TestCase):
         self.assertTrue(queued['ack_failure'])
 
     @patch('miaiqi_cards.shop.views.async_task')
-    def test_confirmation_cart_is_retained_until_a_new_order(self, async_task):
-        shop, request, cart = self.create_checkout()
-        session = request.session
-        checked_out_cart_id = cart.cart.pk
-
-        with self.captureOnCommitCallbacks(execute=True):
-            response = confirmation_view(request, shop_id=shop.pk)
-
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(
-            session[ShopRenderer.CONFIRMATION_CART_SESSION_KEY],
-            checked_out_cart_id,
-        )
-        self.assertTrue(CartModel.objects.get(pk=checked_out_cart_id).checked_out)
-        order = Order.objects.get(cart_id=checked_out_cart_id)
-        self.assertEqual(order.cart_data['items'][0]['product'], 'Test Postcard')
-        self.assertEqual(order.cart_data['items'][0]['quantity'], 1)
-        self.assertEqual(order.cart_data['total'], '4.50')
-        self.assertEqual(order.email_address, 'test@example.com')
-        self.assertEqual(order.first_name, 'Test')
-        self.assertEqual(order.last_name, 'Customer')
-        self.assertEqual(order.street, 'Test Street 1')
-        self.assertEqual(order.city, 'Test City')
-        self.assertEqual(order.postal_code, '12345')
-        async_task.assert_called_once_with(
-            send_order_email, order.pk, q_options={'ack_failure': True},
-        )
-
-        confirmation_request = RequestFactory().get('/shop/')
-        confirmation_request.session = session
-        html = ShopRenderer(shop, confirmation_request).get_confirmation_html()
-        self.assertIn('Test Postcard', html)
-
-        description_request = RequestFactory().get('/shop/')
-        description_request.session = session
-        description_view(description_request, shop_id=shop.pk)
-        self.assertNotIn(ShopRenderer.CONFIRMATION_CART_SESSION_KEY, session)
-        self.assertTrue(Cart(description_request).is_empty())
-
-    @patch('miaiqi_cards.shop.views.async_task')
     @patch.object(Order, 'add_cart_data', side_effect=RuntimeError('snapshot failed'))
     def test_checkout_is_rolled_back_if_order_creation_fails(self, add_cart_data, async_task):
         shop, request, cart = self.create_checkout()

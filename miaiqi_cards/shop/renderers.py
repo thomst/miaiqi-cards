@@ -25,7 +25,6 @@ class ShopRenderer(renderers.SectionRenderer):
     CART_STATE = 'cart'
     CHECKOUT_STATE = 'checkout'
     CONFIRMATION_STATE = 'confirmation'
-    CONFIRMATION_CART_SESSION_KEY = 'shop-confirmation-cart-id'
 
     class Media:
         css = dict(all=['css/shop.css', 'css/product_widget.css'])
@@ -34,25 +33,6 @@ class ShopRenderer(renderers.SectionRenderer):
     @property
     def state(self):
         return self.request.session.get('shop-state')
-
-    @property
-    def confirmation_cart(self):
-        cart_id = self.request.session.get(self.CONFIRMATION_CART_SESSION_KEY)
-        try:
-            checked_out_cart = CartModel.objects.get(pk=cart_id, checked_out=True)
-        except CartModel.DoesNotExist:
-            return None
-        else:
-            cart = Cart(self.request)
-            cart.cart = checked_out_cart
-            return cart
-
-    @confirmation_cart.setter
-    def confirmation_cart(self, cart):
-        if cart is None:
-            self.request.session.pop(self.CONFIRMATION_CART_SESSION_KEY, None)
-        else:
-            self.request.session[self.CONFIRMATION_CART_SESSION_KEY] = cart.cart.pk
 
     @cached_property
     def cart(self):
@@ -102,10 +82,7 @@ class ShopRenderer(renderers.SectionRenderer):
 
     @set_state(CONFIRMATION_STATE)
     def get_confirmation_html(self):
-        cart = self.confirmation_cart
-        if cart is None:
-            cart = self.cart
-        context = dict(shop=self.section, cart=cart)
+        context = dict(shop=self.section)
         return render_to_string('shop/confirmation.html', context, self.request)
 
     def get_html(self):

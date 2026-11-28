@@ -35,7 +35,6 @@ def update_product(request, shop_id, product_id):
 def description_view(request, shop_id):
     section = get_object_or_404(ShopSection, pk=shop_id)
     shop = ShopRenderer(section, request)
-    shop.confirmation_cart = None
     return HttpResponse(shop.get_description_html())
 
 
@@ -101,7 +100,6 @@ def confirmation_view(request, shop_id):
             q_options={'ack_failure': True}
         )
         transaction.on_commit(email_task)
-        shop.confirmation_cart = shop.cart
         return HttpResponse(shop.get_confirmation_html())
     else:
         return HttpResponse(shop.get_checkout_html(
