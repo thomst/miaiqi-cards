@@ -1,6 +1,3 @@
-import base64
-from decimal import Decimal
-from io import BytesIO
 from pathlib import Path
 
 from django.conf import settings
