@@ -10,6 +10,7 @@ class Order(models.Model):
     street = models.TextField()
     city = models.TextField()
     postal_code = models.TextField()
+    country = models.CharField(max_length=255)
     email_address = models.EmailField(max_length=320)
 
     def add_cart_data(self, cart):

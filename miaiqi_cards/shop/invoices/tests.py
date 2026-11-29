@@ -1,49 +1,63 @@
+import io
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from cart.cart import Cart
 from django.template.loader import render_to_string
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from pypdf import PdfReader
 
 from miaiqi_cards.postcards.models import Postcard
 from miaiqi_cards.shop.forms import AddressForm
 from miaiqi_cards.shop.models import Product
 from miaiqi_cards.shop.order.models import Order
-from .invoices import generate_invoice
+from .invoices import Invoice
 from .models import InvoiceNumber
 
 
 class InvoiceTemplateTests(SimpleTestCase):
-    def test_renders_cart_snapshot_and_totals(self):
-        cart = {
-            'items': [{
-                'product': 'Test postcard',
-                'quantity': 3,
-                'unit_price': '2.51',
-                'total_price': '7.53',
-            }],
-            'summary': '7.53',
-            'discount_amount': '1.25',
-            'tax': '0.45',
-            'shipping': '2.00',
-            'total': '8.73',
-        }
+    def render(self, **overrides):
+        invoice = SimpleNamespace(
+            number='TEST-2026-00001',
+            date=date(2026, 11, 29),
+            seller=dict(
+                name='Miaiqi Cards', street='Seller Street 1', zip_code='10115', city='Berlin',
+                country='DE', tax_number='123/456/78901', iban='DE89370400440532013000', bic='COBADEFFXXX',
+            ),
+            buyer=dict(
+                first_name='Test', last_name='Customer', street='Postcard Street 1',
+                zip_code='20095', city='Hamburg', country='DE',
+            ),
+            items=[{'product': 'Test postcard', 'quantity': 3, 'unit_price': '2.51', 'total_price': '7.53'}],
+            summary=Decimal('7.53'),
+            discount=Decimal('1.25'),
+            shipping=Decimal('2.00'),
+            total=Decimal('8.28'),
+            tax_exemption_reason='Keine Umsatzsteuer.',
+        )
+        for name, value in overrides.items():
+            setattr(invoice, name, value)
+        return render_to_string('invoices/invoice.html', {'invoice': invoice})
 
-        html = render_to_string('invoices/invoice.html', {'cart': cart})
+    def test_renders_invoice_attributes(self):
+        html = self.render()
 
         self.assertInHTML('<td>Test postcard</td>', html)
         self.assertInHTML('<td>3</td>', html)
-        for value in ('2.51', '7.53', '-1.25', '0.45', '2.00', '8.73'):
+        for value in ('2.51', '7.53', '-1.25', '2.00', '8.28'):
             self.assertInHTML(f'<td>{value} €</td>', html)
-        self.assertIn('Rabatt', html)
-        self.assertIn('Steuer', html)
+        for text in (
+            'TEST-2026-00001', '29.11.2026', 'Miaiqi Cards', 'Seller Street 1', '10115 Berlin',
+            'Steuernummer: 123/456/78901', 'IBAN: DE89370400440532013000', 'Test Customer',
+            '20095 Hamburg', 'Keine Umsatzsteuer.',
+        ):
+            self.assertIn(text, html)
+        self.assertNotIn('Steuer<', html)
 
-    def test_omits_zero_discount_and_tax(self):
-        cart = {'items': [], 'discount_amount': '0.00', 'tax': '0.00'}
-
-        html = render_to_string('invoices/invoice.html', {'cart': cart})
-
-        self.assertNotIn('Rabatt', html)
-        self.assertNotIn('Steuer', html)
+    def test_omits_zero_discount(self):
+        self.assertNotIn('Rabatt', self.render(discount=Decimal('0.00')))
 
 
 @override_settings(INVOICE_NUMBER_PATTERN='TEST-{year}-{number:0>5}')
@@ -87,6 +101,17 @@ class InvoiceNumberTests(TestCase):
         self.assertEqual(again, first)
 
 
+@override_settings(
+    INVOICE_NUMBER_PATTERN='TEST-{year}-{number:0>5}',
+    INVOICE_SELLER_NAME='Miaiqi Cards',
+    INVOICE_SELLER_STREET='Seller Street 1',
+    INVOICE_SELLER_CITY='Berlin',
+    INVOICE_SELLER_ZIP_CODE='10115',
+    INVOICE_SELLER_COUNTRY='DE',
+    INVOICE_SELLER_IBAN='DE89370400440532013000',
+    INVOICE_SELLER_BIC='COBADEFFXXX',
+    INVOICE_SELLER_TAX_NUMBER='123/456/78901',
+)
 class InvoiceTests(TestCase):
     def create_cart(self):
         request = RequestFactory().get('/')
@@ -121,50 +146,42 @@ class InvoiceTests(TestCase):
         order.save()
         return order
 
-    @override_settings(
-        INVOICE_RECIPIENT_NAME='Miaiqi Cards',
-        INVOICE_RECIPIENT_IBAN='DE123',
-        INVOICE_RECIPIENT_BIC='TESTDEFF',
-        INVOICE_NUMBER_PATTERN='TEST-{year}-{number:0>5}',
-    )
-    def test_generate_invoice_returns_pdf_for_order(self):
-        pdf = generate_invoice(self.create_order())
+    def test_as_pdf_returns_pdf_for_order(self):
+        pdf = Invoice(self.create_order()).as_pdf()
 
         self.assertTrue(pdf.startswith(b'%PDF-'))
 
-    @override_settings(
-        INVOICE_RECIPIENT_NAME='Miaiqi Cards',
-        INVOICE_RECIPIENT_IBAN='DE123',
-        INVOICE_RECIPIENT_BIC='TESTDEFF',
-        INVOICE_NUMBER_PATTERN='TEST-{year}-{number:0>5}',
-    )
+    def test_as_xml_describes_order_without_vat(self):
+        xml = Invoice(self.create_order()).as_xml().decode()
+
+        for expected in (
+            'TEST-2026-00001', 'Seller Street 1', 'Test Customer', 'Invoice test postcard',
+            '<ram:CategoryCode>O</ram:CategoryCode>', 'VATEX-EU-O', 'DE89370400440532013000',
+        ):
+            self.assertIn(expected, xml)
+        self.assertNotIn('RateApplicablePercent', xml)
+
+    def test_as_zugferd_pdf_embeds_xml(self):
+        pdf = Invoice(self.create_order()).as_zugferd_pdf()
+
+        self.assertTrue(pdf.startswith(b'%PDF-'))
+        self.assertIn('factur-x.xml', PdfReader(io.BytesIO(pdf)).attachments)
+
     @patch('miaiqi_cards.shop.invoices.invoices.HTML')
     def test_invoice_template_includes_order_and_address_data(self, html_class):
         order = self.create_order()
         Postcard.objects.filter(title='Invoice test postcard').update(title='Renamed postcard')
 
-        generate_invoice(order)
+        Invoice(order).as_pdf()
 
         rendered_html = html_class.call_args.kwargs['string']
         self.assertIn('TEST-2026-00001', rendered_html)
         self.assertIn('Miaiqi Cards', rendered_html)
-        self.assertIn('DE123', rendered_html)
+        self.assertIn('DE89370400440532013000', rendered_html)
         self.assertIn('Test Customer', rendered_html)
         self.assertIn('Postcard Street 1', rendered_html)
         self.assertIn('10115 Berlin', rendered_html)
         self.assertIn('Invoice test postcard', rendered_html)
         self.assertNotIn('Renamed postcard', rendered_html)
         self.assertNotIn('Rabatt', rendered_html)
-        self.assertNotIn('Steuer', rendered_html)
-
-    @patch('miaiqi_cards.shop.invoices.invoices.HTML')
-    def test_invoice_template_includes_nonzero_discount_and_tax(self, html_class):
-        order = self.create_order()
-        order.cart_data['discount_amount'] = '1.25'
-        order.cart_data['tax'] = '0.45'
-
-        generate_invoice(order)
-
-        rendered_html = html_class.call_args.kwargs['string']
-        self.assertIn('Rabatt', rendered_html)
-        self.assertIn('Steuer', rendered_html)
+        self.assertIn('Umsatzsteuer', rendered_html)

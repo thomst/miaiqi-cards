@@ -1,15 +1,17 @@
+import io
 import json
 from decimal import Decimal
 from unittest.mock import patch
 
 from cart.cart import Cart
 from django.core import mail
+from pypdf import PdfReader
 from django.test import RequestFactory, TestCase, override_settings
 
 from miaiqi_cards.postcards.models import Postcard
 from miaiqi_cards.shop.forms import AddressForm
 from miaiqi_cards.shop.invoices.epc_qr import EPCPayment
-from miaiqi_cards.shop.invoices.invoices import generate_invoice
+from miaiqi_cards.shop.invoices.invoices import Invoice
 from miaiqi_cards.shop.models import Product
 from .models import Order
 from .orders import generate_email_content, send_order_email
@@ -17,6 +19,14 @@ from .orders import generate_email_content, send_order_email
 
 @override_settings(
     INVOICE_NUMBER_PATTERN='TEST-{year}-{number:0>5}',
+    INVOICE_SELLER_NAME='Miaiqi Cards',
+    INVOICE_SELLER_STREET='Seller Street 1',
+    INVOICE_SELLER_CITY='Berlin',
+    INVOICE_SELLER_ZIP_CODE='10115',
+    INVOICE_SELLER_COUNTRY='DE',
+    INVOICE_SELLER_IBAN='DE89370400440532013000',
+    INVOICE_SELLER_BIC='COBADEFFXXX',
+    INVOICE_SELLER_TAX_NUMBER='123/456/78901',
     INVOICE_RECIPIENT_ADDRESS='info@example.com',
     INVOICE_UPLOAD_ADDRESS='upload@example.com',
     PAYMENT_REMITTANCE_PATTERN='MIAIQI-CARDS ORDER {order.invoice_number}',
@@ -118,12 +128,13 @@ class OrderEmailTests(TestCase):
         self.assertIn('Rabatt', html)
         self.assertIn('Steuer', html)
 
-    @patch('miaiqi_cards.shop.order.orders.generate_invoice', wraps=generate_invoice)
-    def test_invoice_pdf_is_attached(self, invoice_generator):
+    @patch.object(Invoice, 'as_zugferd_pdf', autospec=True, side_effect=Invoice.as_zugferd_pdf)
+    def test_zugferd_invoice_pdf_is_attached(self, invoice_generator):
         send_order_email(self.order.pk)
 
         filename, content, mimetype = mail.outbox[0].attachments[0]
-        self.assertEqual(filename, 'TEST-2026-00001.pdf')
+        self.assertEqual(filename, 'Rechnung-TEST-2026-00001.pdf')
         self.assertEqual(mimetype, 'application/pdf')
         self.assertTrue(content.startswith(b'%PDF-'))
-        self.assertEqual(invoice_generator.call_args.args[0], self.order)
+        self.assertIn('factur-x.xml', PdfReader(io.BytesIO(content)).attachments)
+        self.assertEqual(invoice_generator.call_args.args[0].number, 'TEST-2026-00001')

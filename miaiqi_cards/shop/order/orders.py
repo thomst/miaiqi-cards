@@ -7,7 +7,7 @@ from django.utils.html import strip_tags
 
 from miaiqi_cards.mail_retry import retry_on_temporary_error
 from miaiqi_cards.shop.invoices.epc_qr import EPCPayment
-from miaiqi_cards.shop.invoices.invoices import generate_invoice
+from miaiqi_cards.shop.invoices.invoices import Invoice
 from .models import Order
 
 CSS_PATH = Path(__file__).parent / 'static' / 'css' / 'order.css'
@@ -20,9 +20,9 @@ def generate_email_content(order, qr_data_uri):
         'invoice_number': order.invoice_number,
         'css': CSS_PATH.read_text(encoding='utf-8'),
         'qr_data_uri': qr_data_uri,
-        'recipient_name': settings.INVOICE_RECIPIENT_NAME,
-        'recipient_iban': settings.INVOICE_RECIPIENT_IBAN,
-        'recipient_bic': settings.INVOICE_RECIPIENT_BIC,
+        'seller_name': settings.INVOICE_SELLER_NAME,
+        'seller_iban': settings.INVOICE_SELLER_IBAN,
+        'seller_bic': settings.INVOICE_SELLER_BIC,
     })
 
 
@@ -44,5 +44,7 @@ def send_order_email(order_id):
         reply_to=[sender],
     )
     message.attach_alternative(html, 'text/html')
-    message.attach(f'{order.invoice_number}.pdf', generate_invoice(order), 'application/pdf')
+    invoice_filename = settings.INVOICE_FILENAME_PATTERN.format(order=order)
+    invoice = Invoice(order)
+    message.attach(invoice_filename, invoice.as_zugferd_pdf(), 'application/pdf')
     message.send()

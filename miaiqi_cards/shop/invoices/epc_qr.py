@@ -20,9 +20,9 @@ class EPCPayment:
         self.version = "002"
         self.character_set = "1"
         self.identification = "SCT"
-        self.bic = settings.INVOICE_RECIPIENT_BIC
-        self.name = settings.INVOICE_RECIPIENT_NAME
-        self.iban = settings.INVOICE_RECIPIENT_IBAN
+        self.bic = settings.INVOICE_SELLER_BIC
+        self.name = settings.INVOICE_SELLER_NAME
+        self.iban = settings.INVOICE_SELLER_IBAN
         self.amount = f"EUR{Decimal(order.cart_data['total']):.2f}"
         self.purpose = "TRAD"
         self.remittance = settings.PAYMENT_REMITTANCE_PATTERN.format(order=order)

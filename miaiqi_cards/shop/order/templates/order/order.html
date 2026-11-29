@@ -71,9 +71,9 @@
             Bitte überweisen Sie {{ cart.total|floatformat:2 }} € unter Angabe von {{ invoice_number }} an:
         </p>
         <p>
-            {{ recipient_name }}<br>
-            IBAN: {{ recipient_iban }}<br>
-            BIC: {{ recipient_bic }}
+            {{ seller_name }}<br>
+            IBAN: {{ seller_iban }}<br>
+            BIC: {{ seller_bic }}
         </p>
         <p>Alternativ können Sie den folgenden QR-Code mit Ihrer Banking-App scannen:</p>
         <img src="{{ qr_data_uri }}" alt="EPC-QR-Code" width="200" height="200">

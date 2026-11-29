@@ -2,27 +2,32 @@
 <html lang="de">
 <head>
     <meta charset="utf-8">
-    <title>Rechnung {{ invoice_number }}</title>
+    <title>Rechnung {{ invoice.number }}</title>
 </head>
 <body>
     <header>
         <h1>Rechnung</h1>
-        <p>Rechnungsnummer: {{ invoice_number }}</p>
-        <p>Rechnungsdatum: {{ invoice_date|date:"d.m.Y" }}</p>
+        <p>Rechnungsnummer: {{ invoice.number }}</p>
+        <p>Rechnungsdatum: {{ invoice.date|date:"d.m.Y" }}</p>
     </header>
 
     <section class="addresses">
         <div>
             <h2>Rechnungssteller</h2>
-            <p>{{ recipient_name }}</p>
-            <p>IBAN: {{ recipient_iban }}</p>
-            <p>BIC: {{ recipient_bic }}</p>
+            <p>{{ invoice.seller.name }}</p>
+            <p>{{ invoice.seller.street }}</p>
+            <p>{{ invoice.seller.zip_code }} {{ invoice.seller.city }}</p>
+            <p>{{ invoice.seller.country }}</p>
+            <p>Steuernummer: {{ invoice.seller.tax_number }}</p>
+            <p>IBAN: {{ invoice.seller.iban }}</p>
+            <p>BIC: {{ invoice.seller.bic }}</p>
         </div>
         <div>
             <h2>Rechnungsempfänger</h2>
-            <p>{{ address.first_name }} {{ address.last_name }}</p>
-            <p>{{ address.street }}</p>
-            <p>{{ address.postal_code }} {{ address.city }}</p>
+            <p>{{ invoice.buyer.first_name }} {{ invoice.buyer.last_name }}</p>
+            <p>{{ invoice.buyer.street }}</p>
+            <p>{{ invoice.buyer.zip_code }} {{ invoice.buyer.city }}</p>
+            <p>{{ invoice.buyer.country }}</p>
         </div>
     </section>
 
@@ -36,7 +41,7 @@
             </tr>
         </thead>
         <tbody>
-            {% for item in cart.items %}
+            {% for item in invoice.items %}
                 <tr>
                     <td>{{ item.product }}</td>
                     <td>{{ item.quantity }}</td>
@@ -51,29 +56,25 @@
         <tbody>
             <tr>
                 <th>Zwischensumme</th>
-                <td>{{ cart.summary|floatformat:2 }} €</td>
+                <td>{{ invoice.summary|floatformat:2 }} €</td>
             </tr>
-            {% if cart.discount_amount != '0.00' %}
+            {% if invoice.discount %}
                 <tr>
                     <th>Rabatt</th>
-                    <td>-{{ cart.discount_amount|floatformat:2 }} €</td>
-                </tr>
-            {% endif %}
-            {% if cart.tax != '0.00' %}
-                <tr>
-                    <th>Steuer</th>
-                    <td>{{ cart.tax|floatformat:2 }} €</td>
+                    <td>-{{ invoice.discount|floatformat:2 }} €</td>
                 </tr>
             {% endif %}
             <tr>
                 <th>Versand</th>
-                <td>{{ cart.shipping|floatformat:2 }} €</td>
+                <td>{{ invoice.shipping|floatformat:2 }} €</td>
             </tr>
             <tr class="total">
                 <th>Gesamtbetrag</th>
-                <td>{{ cart.total|floatformat:2 }} €</td>
+                <td>{{ invoice.total|floatformat:2 }} €</td>
             </tr>
         </tbody>
     </table>
+
+    <p class="tax-exemption">{{ invoice.tax_exemption_reason }}</p>
 </body>
 </html>

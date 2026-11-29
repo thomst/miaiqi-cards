@@ -184,11 +184,19 @@ CONTACT_RECIPIENT = os.environ.get('CONTACT_RECIPIENT', '')
 CART_SHIPPING_CALCULATOR = "miaiqi_cards.shop.shipping.DefaultShipping"
 
 
-# Invoices recipient banking details.
-INVOICE_RECIPIENT_NAME = os.environ.get('INVOICE_RECIPIENT_NAME', '')
-INVOICE_RECIPIENT_IBAN = os.environ.get('INVOICE_RECIPIENT_IBAN', '')
-INVOICE_RECIPIENT_BIC = os.environ.get('INVOICE_RECIPIENT_BIC', '')
-INVOICE_NUMBER_PATTERN = 'SHOP-{year}-{number:0>5}'
+# Invoices details.
+INVOICE_SELLER_NAME = os.environ.get('INVOICE_SELLER_NAME', '')
+INVOICE_SELLER_STREET = os.environ.get('INVOICE_SELLER_STREET', '')
+INVOICE_SELLER_CITY = os.environ.get('INVOICE_SELLER_CITY', '')
+INVOICE_SELLER_ZIP_CODE = os.environ.get('INVOICE_SELLER_ZIP_CODE', '')
+INVOICE_SELLER_COUNTRY = os.environ.get('INVOICE_SELLER_COUNTRY', '')
+INVOICE_SELLER_IBAN = os.environ.get('INVOICE_SELLER_IBAN', '')
+INVOICE_SELLER_BIC = os.environ.get('INVOICE_SELLER_BIC', '')
+INVOICE_SELLER_TAX_NUMBER = os.environ.get('INVOICE_SELLER_TAX_NUMBER', '')
+
+INVOICE_TAX_NUMBER = os.environ.get('INVOICE_TAX_NUMBER', '')
+INVOICE_NUMBER_PATTERN = 'SHOP-{year}-{number:0>4}'
+INVOICE_FILENAME_PATTERN = 'Rechnung-{order.invoice_number}.pdf'
 INVOICE_RECIPIENT_ADDRESS = os.environ.get('INVOICE_RECIPIENT_ADDRESS', '')
 INVOICE_UPLOAD_ADDRESS = os.environ.get('INVOICE_UPLOAD_ADDRESS', '')
 
