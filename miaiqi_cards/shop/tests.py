@@ -1,3 +1,5 @@
+import csv
+from io import StringIO
 import json
 from decimal import Decimal
 from types import SimpleNamespace
@@ -53,6 +55,35 @@ class OrderTests(TestCase):
 class ProductTest(TestCase):
     def product_for(self, instance):
         return Product.objects.get_from_content(instance)
+
+    def test_as_csv_exports_postcards_and_sets(self):
+        postcard = Postcard.objects.create(title='Flowers, "and" leaves')
+        postcard_set = PostcardSet.objects.create(title='A postcard set', slug='a-postcard-set')
+        first_card = Postcard.objects.create(title='First card')
+        second_card = Postcard.objects.create(title='Second card')
+        PostcardSetPostcard.objects.create(postcard_set=postcard_set, postcard=first_card, index=0)
+        PostcardSetPostcard.objects.create(postcard_set=postcard_set, postcard=second_card, index=1)
+
+        rows = list(csv.reader(StringIO(Product.objects.all().as_csv())))
+
+        self.assertEqual(rows[0], [
+            'Artikelnummer', 'GTIN/EAN', 'Bezeichnung', 'Beschreibung',
+            'Notiz', 'Einheit', 'Steuerart', 'VK (Netto)',
+        ])
+        self.assertCountEqual(rows[1:], [
+            [f'PC-{postcard.pk:03}', '', 'Flowers, "and" leaves', 'Postkarte', '', 'Stück', 'USt 0%', '2,50'],
+            [f'PC-{first_card.pk:03}', '', 'First card', 'Postkarte', '', 'Stück', 'USt 0%', '2,50'],
+            [f'PC-{second_card.pk:03}', '', 'Second card', 'Postkarte', '', 'Stück', 'USt 0%', '2,50'],
+            [f'SET-{postcard_set.pk:03}', '', 'A postcard set', '2er-Set Postkarten', '', 'Stück', 'USt 0%', '4,00'],
+        ])
+
+    def test_as_csv_empty_queryset_includes_only_header(self):
+        rows = list(csv.reader(StringIO(Product.objects.none().as_csv())))
+
+        self.assertEqual(rows, [[
+            'Artikelnummer', 'GTIN/EAN', 'Bezeichnung', 'Beschreibung',
+            'Notiz', 'Einheit', 'Steuerart', 'VK (Netto)',
+        ]])
 
     def test_get_from_content_returns_the_product_of_a_postcard_or_set(self):
         postcard = Postcard.objects.create(title='Test Postcard')

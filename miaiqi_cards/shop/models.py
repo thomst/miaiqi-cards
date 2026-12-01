@@ -1,7 +1,10 @@
+import csv
+from io import StringIO
 from decimal import Decimal
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
+from miaiqi_cards.shop.csv import LexwareCSV
 from simple_page.models import Section
 from miaiqi_cards.postcards.models import Postcard, PostcardSet
 
@@ -22,7 +25,22 @@ class ShopSection(Section):
         return self.title
 
 
+class ProductQuerySet(models.QuerySet):
+    def as_csv(self):
+        """Return all products as CSV string."""
+        output = StringIO()
+        writer = csv.writer(output)
+        csv_data = LexwareCSV(self.all())
+        writer.writerow(csv_data.header)
+        for row in csv_data:
+            writer.writerow(row)
+        return output.getvalue()
+
+
 class ProductManager(models.Manager):
+    def get_queryset(self):
+        return ProductQuerySet(self.model, using=self._db)
+
     def get_from_content(self, content):
         """Return the product of a postcard or postcard set."""
         return self.get(
@@ -56,6 +74,13 @@ class Product(models.Model):
             count = self.content.postcards.count()
             price = self.POSTCARD_PRICE * count - self.SET_DISCOUNT * count
             return round(price, 2)
+
+    @property
+    def article_number(self):
+        if isinstance(self.content, Postcard):
+            return f'PC-{self.content.pk:0>3}'
+        else:
+            return f'SET-{self.content.pk:0>3}'
 
     def __str__(self):
         if isinstance(self.content, Postcard):
