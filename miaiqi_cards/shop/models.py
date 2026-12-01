@@ -51,7 +51,7 @@ class ProductManager(models.Manager):
 
 class Product(models.Model):
     POSTCARD_PRICE = Decimal("2.50")
-    SET_DISCOUNT = POSTCARD_PRICE / 5
+    SET_POSTCARD_PRICE = Decimal("2.00")
 
     content_type = models.ForeignKey(
         ContentType,
@@ -72,7 +72,7 @@ class Product(models.Model):
             return self.POSTCARD_PRICE
         else:
             count = self.content.postcards.count()
-            price = self.POSTCARD_PRICE * count - self.SET_DISCOUNT * count
+            price = self.SET_POSTCARD_PRICE * count
             return round(price, 2)
 
     @property
