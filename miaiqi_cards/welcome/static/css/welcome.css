@@ -1,8 +1,8 @@
 
 section.welcome-section {
-    --h1-bg-color-trans: rgb(from var(--h1-bg-color)r g b / .7);
-    --img-bg-color-trans: rgb(from var(--img-bg-color)r g b / .6);
-    --h2-bg-color-trans: rgb(from var(--h2-bg-color)r g b / .9);
+    --h1-bg-color-trans: rgb(from var(--h1-bg-color) r g b / .7);
+    --img-bg-color-trans: rgb(from var(--img-bg-color) r g b / .6);
+    --h2-bg-color-trans: rgb(from var(--h2-bg-color) r g b / .9);
     display: flex;
     align-items: center;
     justify-content: center;
