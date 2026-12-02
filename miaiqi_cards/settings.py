@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+from decimal import Decimal
 import os
 from pathlib import Path
 
@@ -180,8 +181,9 @@ EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', '0') == '1'
 CONTACT_RECIPIENT = os.environ.get('CONTACT_RECIPIENT', '')
 
 
-# Cart shipping calculator.
+# Cart settings.
 CART_SHIPPING_CALCULATOR = "miaiqi_cards.shop.shipping.DefaultShipping"
+CART_MIN_ORDER_AMOUNT = Decimal("6.00")
 
 
 # Invoices details.
