@@ -25,6 +25,9 @@ TAX_CATEGORY = 'O'
 TAX_EXEMPTION_REASON_CODE = 'VATEX-EU-O'
 TAX_EXEMPTION_REASON = 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'
 
+INVOICE_TEMPLATE = 'invoices/invoice.html'
+INVOICE_CSS = PACKAGE_DIR / 'static/invoices/css/invoice.css'
+
 
 class Invoice:
     def __init__(self, order):
@@ -56,9 +59,8 @@ class Invoice:
         self.tax_exemption_reason = TAX_EXEMPTION_REASON
 
     def as_pdf(self):
-        html = render_to_string('invoices/invoice.html', {'invoice': self})
-        css_path = PACKAGE_DIR / 'static' / 'css' / 'invoice.css'
-        return HTML(string=html).write_pdf(stylesheets=[CSS(filename=str(css_path))])
+        html = HTML(string=render_to_string(INVOICE_TEMPLATE, {'invoice': self}))
+        return html.write_pdf(stylesheets=[CSS(filename=str(INVOICE_CSS))])
 
     def as_xml(self):
         """Return the invoice as EN 16931 (ZUGFeRD / Factur-X) XML bytes."""
