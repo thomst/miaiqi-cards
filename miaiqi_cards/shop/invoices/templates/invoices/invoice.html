@@ -6,43 +6,47 @@
 </head>
 <body>
     <header>
-        <h1>Rechnung</h1>
-        <p>Rechnungsnummer: {{ invoice.number }}</p>
-        <p>Rechnungsdatum: {{ invoice.date|date:"d.m.Y" }}</p>
+        <p class="seller-name">{{ invoice.seller.name }}</p>
     </header>
 
-    <section class="addresses">
-        <div>
-            <h2>Rechnungssteller</h2>
-            <p>{{ invoice.seller.name }}</p>
-            <p>{{ invoice.seller.street }}</p>
-            <p>{{ invoice.seller.zip_code }} {{ invoice.seller.city }}</p>
-            <p>{{ invoice.seller.country }}</p>
-            <p>Steuernummer: {{ invoice.seller.tax_number }}</p>
-            <p>IBAN: {{ invoice.seller.iban }}</p>
-            <p>BIC: {{ invoice.seller.bic }}</p>
-        </div>
-        <div>
-            <h2>Rechnungsempfänger</h2>
+    <section class="address-block">
+        <div class="buyer">
+            <p class="sender-line">
+                {{ invoice.seller.name }} · {{ invoice.seller.street }} · {{ invoice.seller.zip_code }} {{ invoice.seller.city }}
+            </p>
             <p>{{ invoice.buyer.first_name }} {{ invoice.buyer.last_name }}</p>
             <p>{{ invoice.buyer.street }}</p>
             <p>{{ invoice.buyer.zip_code }} {{ invoice.buyer.city }}</p>
             <p>{{ invoice.buyer.country }}</p>
         </div>
+        <table class="meta">
+            <tr>
+                <th>Rechnungsnr.:</th>
+                <td>{{ invoice.number }}</td>
+            </tr>
+            <tr>
+                <th>Rechnungsdatum:</th>
+                <td>{{ invoice.date|date:"d.m.Y" }}</td>
+            </tr>
+        </table>
     </section>
 
-    <table>
+    <h1>Rechnung</h1>
+
+    <table class="items">
         <thead>
             <tr>
-                <th>Artikel</th>
+                <th class="pos">Pos.</th>
+                <th>Beschreibung</th>
                 <th>Menge</th>
                 <th>Einzelpreis</th>
-                <th>Gesamt</th>
+                <th>Gesamtpreis</th>
             </tr>
         </thead>
         <tbody>
             {% for item in invoice.items %}
                 <tr>
+                    <td class="pos">{{ forloop.counter }}</td>
                     <td>{{ item.product }}</td>
                     <td>{{ item.quantity }}</td>
                     <td>{{ item.unit_price|floatformat:2 }} €</td>
@@ -76,5 +80,29 @@
     </table>
 
     <p class="tax-exemption">{{ invoice.tax_exemption_reason }}</p>
+    <p class="payment-note">
+        Bitte überweisen Sie den Gesamtbetrag unter Angabe der Rechnungsnummer
+        {{ invoice.number }} auf das unten angegebene Konto.
+    </p>
+
+    <footer>
+        <div>
+            <h2>Kontakt</h2>
+            <p>{{ invoice.seller.name }}</p>
+            <p>{{ invoice.seller.street }}</p>
+            <p>{{ invoice.seller.zip_code }} {{ invoice.seller.city }}</p>
+            <p>{{ invoice.seller.country }}</p>
+        </div>
+        <div>
+            <h2>Bankverbindung</h2>
+            <p>Kontoinhaber: {{ invoice.seller.name }}</p>
+            <p>IBAN: {{ invoice.seller.iban }}</p>
+            <p>BIC: {{ invoice.seller.bic }}</p>
+        </div>
+        <div>
+            <h2>Steuer</h2>
+            <p>Steuernummer: {{ invoice.seller.tax_number }}</p>
+        </div>
+    </footer>
 </body>
 </html>

@@ -54,7 +54,7 @@ class InvoiceTemplateTests(SimpleTestCase):
             '20095 Hamburg', 'Keine Umsatzsteuer.',
         ):
             self.assertIn(text, html)
-        self.assertNotIn('Steuer<', html)
+        self.assertNotIn('<th>Steuer</th>', html)
 
     def test_omits_zero_discount(self):
         self.assertNotIn('Rabatt', self.render(discount=Decimal('0.00')))
