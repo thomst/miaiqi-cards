@@ -3,7 +3,7 @@
 
     const showError = (error) => {
         console.error('Error reloading the shop:', error);
-        alert('Error reloading the shop.');
+        alert(error.message || String(error));
     };
 
     // Requests to the shop views. They return a promise resolving to the response text.
@@ -24,9 +24,10 @@
         static #request (url, options) {
             options.credentials = 'same-origin';
             options.headers = {'X-Requested-With': 'XMLHttpRequest', ...options.headers};
-            return fetch(url, options).then((response) => {
-                if (!response.ok) throw new Error(response.statusText);
-                return response.text();
+            return fetch(url, options).then(async (response) => {
+                const text = await response.text();
+                if (!response.ok) throw new Error(text || response.statusText);
+                return text;
             });
         }
     }
