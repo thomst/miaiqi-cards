@@ -107,7 +107,7 @@ section.welcome-section {
         transition: opacity 300ms linear;
     }
 
-    > ul {
+    > ul, .menu-toggle {
         display: none;
     }
 
@@ -131,9 +131,12 @@ section.welcome-section {
             border-bottom: 2px solid var(--light-color);
         }
 
-        > div:first-child {
+        > div:first-of-type {
+            align-items: center;
+            display: flex;
             flex: 0 1 auto;
             padding: 2vh 0;
+            width: 100vw;
         }
 
         > div:last-child {
@@ -146,13 +149,84 @@ section.welcome-section {
         }
 
         h1 {
-            font-size: 15vw;
+            flex: 1 1 auto;
+            font-size: 14vw;
+            width: auto;
             writing-mode: horizontal-tb;
             text-orientation: upright;
         }
 
         h2 {
             font-size: 9vw;
+        }
+
+        .menu-toggle {
+            background: transparent;
+            border: 0;
+            color: var(--dark-color);
+            cursor: pointer;
+            display: block;
+            flex: 0 0 auto;
+            font-size: 12vw;
+            line-height: 1;
+            padding: 1vw 5vw 1vw 3vw;
+            z-index: 20;
+        }
+
+        > div > ul,
+        > div:hover > ul {
+            display: none;
+        }
+
+        > div:hover {
+            background-color: unset;
+        }
+
+        > ul.menu {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 300ms linear, visibility 300ms linear;
+            visibility: hidden;
+            align-items: flex-start;
+            background-color: var(--h2-bg-color-trans);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            font-family: "Albert Sans", sans-serif;
+            font-size: 9vw;
+            font-weight: 200;
+            text-align: left;
+            padding: 12vh 8vw;
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            top: 0;
+            left: 0;
+            line-height: 1.5;
+            list-style: none;
+            overflow-y: auto;
+            position: fixed;
+            z-index: 10;
+        }
+
+        &.menu-open > ul.menu {
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        &.menu-open > ul.menu li {
+            padding: 1vh 0;
+        }
+
+        &.menu-open > ul.menu a {
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        &.menu-open > ul.menu a:focus,
+        &.menu-open > ul.menu a:hover {
+            text-decoration: underline;
         }
 
         > a:hover > div {

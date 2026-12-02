@@ -20,6 +20,7 @@ class WelcomeRenderer(renderers.SectionRenderer):
 
     class Media:
         css = dict(all=['css/welcome.css'])
+        js = ['js/welcome.js']
 
     @save_theme_to_session
     def get_theme(self):
