@@ -80,6 +80,7 @@ def confirmation_view(request, shop_id):
                 return HttpResponseBadRequest('The discount applied is invalid.')
             except CartException:
                 return HttpResponseBadRequest('The cart is empty.')
+
             else:
                 order = Order(
                     cart_id=shop.cart.cart.pk,
