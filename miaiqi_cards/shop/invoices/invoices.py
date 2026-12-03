@@ -26,7 +26,7 @@ TAX_EXEMPTION_REASON_CODE = 'VATEX-EU-O'
 TAX_EXEMPTION_REASON = 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'
 
 INVOICE_TEMPLATE = 'invoices/invoice.html'
-INVOICE_CSS = PACKAGE_DIR / 'static/invoices/css/invoice.css'
+INVOICE_CSS = PACKAGE_DIR / 'static/css/invoice.css'
 
 
 class Invoice:
