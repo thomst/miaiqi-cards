@@ -119,7 +119,7 @@ class InvoiceTests(TestCase):
         cart = Cart(request)
         postcard = Postcard.objects.create(title='Invoice test postcard')
         product = Product.objects.get_from_content(postcard)
-        cart.add(product, unit_price=product.price, quantity=2)
+        cart.add(product, unit_price=product.price, quantity=3)
         return cart
 
     def create_address(self):

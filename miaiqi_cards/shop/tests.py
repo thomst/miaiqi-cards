@@ -282,7 +282,7 @@ class ShopCartSessionTests(TestCase):
         )
         request.session = session
         cart = Cart(request)
-        cart.add(product, unit_price=product.price)
+        cart.add(product, unit_price=product.price, quantity=3)
         return shop, request, cart
 
     def test_confirmation_enqueues_order_in_django_q(self):
