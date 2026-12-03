@@ -13,3 +13,4 @@ media/
 /backups/
 /email-env.sh
 /invoice-env.sh
+/.env
