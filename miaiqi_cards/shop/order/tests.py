@@ -27,8 +27,8 @@ from .orders import generate_email_content, send_order_email
     INVOICE_SELLER_IBAN='DE89370400440532013000',
     INVOICE_SELLER_BIC='COBADEFFXXX',
     INVOICE_SELLER_TAX_NUMBER='123/456/78901',
-    INVOICE_RECIPIENT_ADDRESS='info@example.com',
-    INVOICE_UPLOAD_ADDRESS='upload@example.com',
+    INVOICE_SENDER_ADDRESS='info@example.com',
+    INVOICE_BCC_ADDRESSES='upload@example.com',
     PAYMENT_REMITTANCE_PATTERN='MIAIQI-CARDS ORDER {order.invoice_number}',
 )
 class OrderEmailTests(TestCase):
