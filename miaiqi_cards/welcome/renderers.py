@@ -1,6 +1,8 @@
 from simple_page import renderers
-from simple_page.models import Section
 from django.shortcuts import get_object_or_404
+from ..website.models import TextSection
+from ..postcards.models import GallerySection
+from ..shop.models import ShopSection
 from . import models
 
 
@@ -37,7 +39,19 @@ class WelcomeRenderer(renderers.SectionRenderer):
         else:
             return self.section.themes.first()
 
+    def get_nav_links(self):
+        links = dict()
+        for section in self.page.main.select_subclasses():
+            if isinstance(section, TextSection) and 'title_link' not in links:
+                links['title_link'] = section
+            elif isinstance(section, GallerySection) and 'image_link' not in links:
+                links['image_link'] = section
+            elif isinstance(section, ShopSection) and 'subtitle_link' not in links:
+                links['subtitle_link'] = section
+        return links
+
     def get_context_data(self):
         context = super().get_context_data()
         context['theme'] = self.get_theme()
+        context.update(self.get_nav_links())
         return context

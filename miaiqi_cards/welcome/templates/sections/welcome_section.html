@@ -22,24 +22,28 @@
 
 <section id="{{ section|as_html_id }}" class="{{ section|as_html_class }}">
 
-    {% menu section %}
+    <ul class="menu">
+        {% for section in page.main.select_subclasses %}
+            <a href="#{{ section|as_html_id }}"><li>{{ section.title }}</li></a>
+        {% endfor %}
+    </ul>
 
-    <div>
-        {% menu section 'title_nav' %}
+    <a href="#{{ title_link|as_html_id }}">
+        <div>{{ title_link.title }}</div>
         <h1>{{ section.title }}</h1>
-        <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">⋮</button>
-    </div>
-    <div>
-        {% menu section 'postcard_nav' %}
+        <button type="button" class="menu-toggle">⋮</button>
+    </a>
+    <a href="#{{ image_link|as_html_id }}">
+        <div>{{ image_link.title }}</div>
         <img
             src="{{ theme.postcard.image.large.url }}"
             srcset="{{ theme.postcard.image.srcset }}"
             sizes="(max-width: 680px) 100vw, 100vh"
             alt="{{ theme.postcard.title }}"
             fetchpriority="high">
-    </div>
-    <div>
-        {% menu section 'subtitle_nav' %}
+    </a>
+    <a href="#{{ subtitle_link|as_html_id }}">
+        <div>{{ subtitle_link.title }}</div>
         <h2>{{ section.subtitle }}</h2>
-    </div>
+    </a>
 </section>

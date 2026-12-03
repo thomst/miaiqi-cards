@@ -12,7 +12,9 @@
                 button.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
             }
 
-            button.addEventListener('click', function() {
+            button.addEventListener('click', function(event) {
+                // The button sits inside the title link; prevent it from navigating to the section.
+                event.preventDefault();
                 setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
             });
 

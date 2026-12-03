@@ -1,8 +1,9 @@
 
 section.welcome-section {
-    --h1-bg-color-trans: rgb(from var(--h1-bg-color) r g b / .7);
-    --img-bg-color-trans: rgb(from var(--img-bg-color) r g b / .6);
-    --h2-bg-color-trans: rgb(from var(--h2-bg-color) r g b / .9);
+    --h1-bg-color-trans: rgb(from var(--h1-bg-color)r g b / .6);
+    --h2-bg-color-trans: rgb(from var(--h2-bg-color)r g b / .6);
+    --img-bg-color-trans: rgb(from var(--img-bg-color)r g b / .6);
+    --menu-bg-color-trans: rgb(from var(--img-bg-color)r g b / .8);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -36,8 +37,8 @@ section.welcome-section {
 
     h1 {
         font-family: "Albert Sans", sans-serif;
-        font-size: 16vh;
-        font-weight: 400;
+        font-size: 15vh;
+        font-weight: bold;
         color: var(--h1-color);
         writing-mode: sideways-lr;
         text-orientation: sideways;
@@ -46,11 +47,11 @@ section.welcome-section {
         align-items: center;
         justify-content: center;
         text-align: center;
-        width: 18vw;
+        width: 16vw;
         white-space: nowrap;
     }
 
-    > div {
+    a {
         text-decoration: none;
         position: relative;
 
@@ -75,47 +76,38 @@ section.welcome-section {
         }
     }
 
-    > div:not(:last-child) {
+    > a:not(:last-child) {
         border-right: 2px solid var(--light-color);
     }
 
-    > div > ul {
+    > a > div:first-child {
         position: absolute;
-        padding-top: 1vh;
-        font-size: 6vh;
+        font-size: 8vh;
         font-family: "Albert Sans", sans-serif;
         font-weight: 200;
         background-color: var(--item-bg-color-trans);
         opacity: 0;
         width: 100%;
-        border-bottom: 2px solid var(--light-color);
-        /* height: 40%; */
-        line-height: 10vh;
+        height: 15vh;
+        line-height: 15vh;
+        text-align: center;
+        border-bottom: 1px solid var(--light-color);
     }
 
-    > div > ul li {
-        text-wrap: nowrap;
-        padding-left: 1vw;
-    }
-
-    > div > ul a:hover {
-        text-decoration: underline;
-        text-decoration-thickness: from-font;
-    }
-
-    > div:hover > ul {
+    > a:hover > div {
         opacity: 1;
-        transition: opacity 300ms linear;
+        transition: opacity 500ms linear;
     }
 
     > ul, .menu-toggle {
         display: none;
     }
 
+
     @media screen and (max-width: 680px) {
 
         flex-direction: column;
-        justify-content: flex-start;
+        justify-content: space-evenly;
 
         :is(h1, h2) {
             width: 100vw;
@@ -127,32 +119,12 @@ section.welcome-section {
             width: 100vw;
         }
 
-        > div:not(:last-child) {
-            border-right: 0;
-            border-bottom: 2px solid var(--light-color);
-        }
-
-        > div:first-of-type {
-            align-items: center;
-            display: flex;
-            flex: 0 1 auto;
-            padding: 2vh 0;
-            width: 100vw;
-        }
-
-        > div:last-child {
-            flex: 1 0 auto;
-            padding: 2vh 0;
-        }
-
-        > div:nth-child(2) {
-            flex: 0 0 auto;
-        }
-
         h1 {
             flex: 1 1 auto;
+            min-width: 0;
             font-size: 14vw;
             width: auto;
+            white-space: normal;
             writing-mode: horizontal-tb;
             text-orientation: upright;
         }
@@ -171,16 +143,46 @@ section.welcome-section {
             font-size: 12vw;
             line-height: 1;
             padding: 1vw 5vw 1vw 3vw;
+            pointer-events: auto;
             z-index: 20;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        > div > ul,
-        > div:hover > ul {
-            display: none;
+        > a {
+            pointer-events: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        > div:hover {
+        > a:hover {
             background-color: unset;
+        }
+
+        > a:hover > div {
+            opacity: 0;
+        }
+
+        > a:not(:nth-of-type(2)) {
+            border: 0;
+        }
+
+        > a:first-of-type {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            flex: 0 1 auto;
+            padding: 2vh 0;
+            width: 100vw;
+        }
+
+        > a:nth-of-type(2) {
+            border-top: 2px solid var(--light-color);
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        > a:last-of-type {
+            flex: 0 0 auto;
+            padding: 2vh 0;
         }
 
         > ul.menu {
@@ -189,15 +191,15 @@ section.welcome-section {
             transition: opacity 300ms linear, visibility 300ms linear;
             visibility: hidden;
             align-items: flex-start;
-            background-color: var(--h2-bg-color-trans);
+            background-color: var(--menu-bg-color-trans);
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             font-family: "Albert Sans", sans-serif;
             font-size: 9vw;
-            font-weight: 200;
+            font-weight: 300;
             text-align: left;
-            padding: 12vh 8vw;
+            padding: 6vh 8vw;
             margin: 0;
             height: 100vh;
             width: 100vw;
@@ -216,22 +218,18 @@ section.welcome-section {
             visibility: visible;
         }
 
-        &.menu-open > ul.menu li {
+        > ul.menu li {
             padding: 1vh 0;
         }
 
-        &.menu-open > ul.menu a {
+        > ul.menu a {
             color: var(--dark-color);
             text-decoration: none;
         }
 
-        &.menu-open > ul.menu a:focus,
-        &.menu-open > ul.menu a:hover {
+        > ul.menu a:focus,
+        > ul.menu a:hover {
             text-decoration: underline;
-        }
-
-        > a:hover > div {
-            opacity: 0;
         }
     }
 }

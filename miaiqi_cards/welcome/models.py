@@ -6,9 +6,6 @@ from django.db import models
 class WelcomeSection(Section):
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255)
-    title_nav = models.ManyToManyField(Section, related_name='welcome_title_nav')
-    postcard_nav = models.ManyToManyField(Section, related_name='welcome_postcard_nav')
-    subtitle_nav = models.ManyToManyField(Section, related_name='welcome_subtitle_nav')
 
     def __str__(self):
         return self.title
