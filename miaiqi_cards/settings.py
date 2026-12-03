@@ -10,8 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
-from decimal import Decimal
 import os
+from decimal import Decimal
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -196,9 +196,10 @@ INVOICE_SELLER_IBAN = os.environ.get('INVOICE_SELLER_IBAN', '')
 INVOICE_SELLER_BIC = os.environ.get('INVOICE_SELLER_BIC', '')
 INVOICE_SELLER_TAX_NUMBER = os.environ.get('INVOICE_SELLER_TAX_NUMBER', '')
 
-INVOICE_TAX_NUMBER = os.environ.get('INVOICE_TAX_NUMBER', '')
 INVOICE_NUMBER_PATTERN = 'SHOP-{year}-{number:0>4}'
 INVOICE_FILENAME_PATTERN = 'Rechnung-{order.invoice_number}.pdf'
+
+INVOICE_TAX_NUMBER = os.environ.get('INVOICE_TAX_NUMBER', '')
 INVOICE_SENDER_ADDRESS = os.environ.get('INVOICE_SENDER_ADDRESS', '')
 INVOICE_BCC_ADDRESSES = os.environ.get('INVOICE_BCC_ADDRESSES', '')
 
