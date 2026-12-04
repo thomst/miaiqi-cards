@@ -122,6 +122,26 @@ div.shop {
             font-size: 4vw;
         }
 
+        /* Use an "x" instead of the input's value for the remove-item button. */
+        div.row.item input.remove-item {
+            color: transparent;
+        }
+
+        div.row.item div:has(input.remove-item) {
+            position: relative;
+        }
+
+        div.row.item div:has(input.remove-item)::after {
+            content: "🗙";
+            font-size: 6vw;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+
         /* Render buttons and email form as columns and not rows. */
         div.email, div.button:has(div:nth-child(2)) {
             & {
