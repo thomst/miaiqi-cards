@@ -53,8 +53,15 @@
                 : Ajax.get(url);
             return request
                 .then((html) => this.#updateHtml(html))
+                .then((shop) => this.#scrollIntoView(shop))
                 .then((shop) => this.#resetWidgets(shop))
                 .catch(showError);
+        }
+
+        // Scroll the shop into view after it has been updated.
+        #scrollIntoView (shop) {
+            shop.closest('section').scrollIntoView();
+            return shop;
         }
 
         // Returns the new shop div.
