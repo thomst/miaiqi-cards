@@ -142,22 +142,21 @@ div.shop {
         }
 
 
-        /* Render buttons and email form as columns and not rows. */
-        div.email, div.button:has(div:nth-child(2)) {
+        /* Render the form fields and buttons as stacked columns and not rows. */
+        form > div.row,
+        div.button:has(div:nth-child(2)) {
             & {
                 flex-direction: column;
             }
 
             > div {
                 width: 100% !important;
-            }
-
-            > div:first-child {
-                border-bottom: 2px solid #ccc;
-            }
-
-            > div:nth-child(2) {
                 border-left: 2px solid #ccc;
+                border-right: 2px solid #ccc;
+            }
+
+            > div:not(:last-child) {
+                border-bottom: 2px solid #ccc;
             }
         }
 
