@@ -23,7 +23,7 @@
 <section id="{{ section|as_html_id }}" class="{{ section|as_html_class }}">
 
     <ul class="menu">
-        {% for section in page.main.select_subclasses %}
+        {% for section in page.main.select_subclasses|slice:"1:" %}
             <a href="#{{ section|as_html_id }}"><li>{{ section.title }}</li></a>
         {% endfor %}
     </ul>
