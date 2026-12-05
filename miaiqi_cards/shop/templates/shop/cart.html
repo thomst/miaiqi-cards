@@ -3,6 +3,10 @@
 <div class="shop" data-step="cart">
     {{ shop.checkout_text|markdown_to_html }}
 
+    {% if not can_checkout %}
+        <div class="row error"><div>{{ message }}</div></div>
+    {% endif %}
+
     {% for item in cart %}
         <div class="row item">
             <div>{{ item.product }}</div><div>{{ item.quantity }} Stk.</div><div>{{ item.total_price }} €</div>
@@ -14,7 +18,7 @@
 
     <div class="row button">
         <div><input type="button" value="Zurück" data-url="{% url 'shop-order' shop.id %}"></div>
-        <div><input type="button" value="Weiter" data-url="{% url 'shop-checkout' shop.id %}"></div>
+        <div><input {% if not can_checkout %}disabled{% endif %} type="button" value="Weiter" data-url="{% url 'shop-checkout' shop.id %}"></div>
     </div>
 
 </div>

@@ -46,6 +46,11 @@ div.shop {
         border-right: 2px solid #ccc;
     }
 
+    /* Set red border for error rows. */
+    div.row.error {
+        border: 2px solid red;
+    }
+
     /* Set widths for rows based on the number of child divs */
     div.row:not(:has(div:nth-child(3))) div {
         width: 50%;

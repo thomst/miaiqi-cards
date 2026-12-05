@@ -65,6 +65,7 @@ class ShopRenderer(renderers.SectionRenderer):
     @set_state(CART_STATE)
     def get_cart_html(self):
         context = dict(shop=self.section, cart=self.cart)
+        context['can_checkout'], context['message'] = self.cart.can_checkout()
         return render_to_string('shop/cart.html', context, self.request)
 
     @set_state(CHECKOUT_STATE)
