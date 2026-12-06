@@ -9,7 +9,7 @@ from django_q.models import OrmQ, Schedule
 from django_q.scheduler import scheduler
 from django_q.signing import SignedPackage
 
-from .utils import MAX_ATTEMPTS, retry_on_temporary_error
+from .mail_retry import MAX_ATTEMPTS, retry_on_temporary_error
 
 ERRORS = dict(
     disconnected=smtplib.SMTPServerDisconnected('gone'),
@@ -34,7 +34,7 @@ class RetryOnTemporaryErrorTests(TestCase):
     def test_scheduled_retry_preserves_arguments_and_succeeds(self):
         body = "Message with 'quotes', \n and ü"
         before = timezone.now()
-        with self.assertLogs('miaiqi_cards.mail_retry', level='WARNING'):
+        with self.assertLogs('miaiqi_cards.utils.mail_retry', level='WARNING'):
             flaky(1, 'disconnected', body=body)
         scheduled = Schedule.objects.get()
         self.assertEqual(scheduled.schedule_type, Schedule.ONCE)
@@ -55,7 +55,7 @@ class RetryOnTemporaryErrorTests(TestCase):
     def test_temporary_smtp_reply_uses_exponential_backoff(self):
         for attempt in range(1, MAX_ATTEMPTS):
             with self.subTest(attempt=attempt):
-                with mock.patch('miaiqi_cards.mail_retry.schedule') as schedule:
+                with mock.patch('miaiqi_cards.utils.mail_retry.schedule') as schedule:
                     before = timezone.now()
                     flaky(100, 'temporary', attempt=attempt)
                 self.assertEqual(schedule.call_args.kwargs['attempt'], attempt + 1)
@@ -66,7 +66,7 @@ class RetryOnTemporaryErrorTests(TestCase):
                 )
 
     def test_last_attempt_raises_without_scheduling(self):
-        with self.assertLogs('miaiqi_cards.mail_retry', level='ERROR'):
+        with self.assertLogs('miaiqi_cards.utils.mail_retry', level='ERROR'):
             with self.assertRaises(smtplib.SMTPServerDisconnected):
                 flaky(100, 'disconnected', attempt=MAX_ATTEMPTS)
         self.assertFalse(Schedule.objects.exists())
@@ -77,12 +77,12 @@ class RetryOnTemporaryErrorTests(TestCase):
             ('other', ValueError),
         ):
             with self.subTest(error=error):
-                with self.assertLogs('miaiqi_cards.mail_retry', level='ERROR'):
+                with self.assertLogs('miaiqi_cards.utils.mail_retry', level='ERROR'):
                     with self.assertRaises(exception):
                         flaky(100, error)
                 self.assertFalse(Schedule.objects.exists())
 
-    @mock.patch('miaiqi_cards.mail_retry.schedule', side_effect=OSError('queue unavailable'))
+    @mock.patch('miaiqi_cards.utils.mail_retry.schedule', side_effect=OSError('queue unavailable'))
     def test_scheduling_failure_is_raised(self, schedule):
         with self.assertRaisesRegex(OSError, 'queue unavailable'):
             flaky(100, 'temporary')
