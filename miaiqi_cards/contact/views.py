@@ -1,8 +1,16 @@
+import logging
+import smtplib
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET, require_POST
 from .models import ContactSection
 from .renderers import ContactRenderer
+from . import forms
+from . import email
+from django_q.tasks import async_task
+from django.db import DatabaseError
+
+logger = logging.getLogger(__name__)
 
 
 @require_GET
@@ -16,4 +24,16 @@ def form_view(request, section_id):
 def submit_view(request, section_id):
     contact = get_object_or_404(ContactSection, pk=section_id)
     renderer = ContactRenderer(contact, request)
-    return HttpResponse(renderer.submit())
+    form = forms.ContactForm(request.POST)
+
+    if not form.is_valid():
+        return HttpResponse(renderer.get_form_html(form))
+
+    try:
+        async_task(email.send_contact_mail, q_options={'ack_failure': True}, **form.cleaned_data)
+    except (smtplib.SMTPException, OSError, DatabaseError):
+        logger.exception('Sending the contact mail failed.')
+        form.add_error(None, 'Die Nachricht konnte nicht gesendet werden.')
+        return HttpResponse(renderer.get_form_html(form))
+    else:
+        return HttpResponse(renderer.get_confirmation_html())
