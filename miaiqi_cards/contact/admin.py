@@ -4,13 +4,13 @@ from . import models
 
 
 @admin.register(models.ContactSection)
-class ContactAdmin(admin.ModelAdmin):
+class ContactSectionAdmin(admin.ModelAdmin):
     list_display = ['title']
     search_fields = ['title']
 
 
 @admin.register(models.Contact)
-class ContactRequestAdmin(ReadOnlyModelAdmin):
+class ContactAdmin(ReadOnlyModelAdmin):
     list_display = ['email_address']
     search_fields = ['email_address']
 
