@@ -137,7 +137,7 @@ div.shop {
         }
 
         div.row.item div:has(input.remove-item)::after {
-            content: "🗙";
+            content: "×";
             font-size: 6vw;
             position: absolute;
             top: 50%;
