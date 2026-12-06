@@ -2,7 +2,7 @@ from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.core.mail import EmailMessage
 
-from miaiqi_cards.mail_retry import retry_on_temporary_error
+from ..utils import retry_on_temporary_error
 
 
 @retry_on_temporary_error

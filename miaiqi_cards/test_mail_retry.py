@@ -9,7 +9,7 @@ from django_q.models import OrmQ, Schedule
 from django_q.scheduler import scheduler
 from django_q.signing import SignedPackage
 
-from .mail_retry import MAX_ATTEMPTS, retry_on_temporary_error
+from .utils import MAX_ATTEMPTS, retry_on_temporary_error
 
 ERRORS = dict(
     disconnected=smtplib.SMTPServerDisconnected('gone'),

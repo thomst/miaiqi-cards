@@ -5,7 +5,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 
-from miaiqi_cards.mail_retry import retry_on_temporary_error
+from ...utils import retry_on_temporary_error
 from miaiqi_cards.shop.invoices.epc_qr import EPCPayment
 from miaiqi_cards.shop.invoices.invoices import Invoice
 from .models import Order

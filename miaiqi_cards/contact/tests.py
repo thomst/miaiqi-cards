@@ -8,7 +8,7 @@ from django.urls import reverse
 from django_q.conf import Conf
 from django_q.models import Schedule
 from simple_page import renderers
-from miaiqi_cards.mail_retry import MAX_ATTEMPTS
+from miaiqi_cards.utils import MAX_ATTEMPTS
 from . import forms
 from . import models
 from .email import send_contact_mail
