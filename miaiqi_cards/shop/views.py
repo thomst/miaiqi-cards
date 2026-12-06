@@ -4,6 +4,7 @@ from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.views.decorators.http import require_POST, require_GET
 from django.shortcuts import get_object_or_404
 from django_q.tasks import async_task
+from ..contact.models import Contact
 from .order.models import Order
 from .order.orders import send_order_email
 from .invoices.models import InvoiceNumber
@@ -82,7 +83,13 @@ def confirmation_view(request, shop_id):
                 return HttpResponseBadRequest('The cart is empty.')
 
             else:
+                email_address = email_form.cleaned_data['email_address'].lower()
+                contact, _ = Contact.objects.get_or_create(email_address=email_address)
+                contact.first_name = address_form.cleaned_data['first_name']
+                contact.last_name = address_form.cleaned_data['last_name']
+                contact.save(update_fields=['first_name', 'last_name'])
                 order = Order(
+                    contact=contact,
                     cart_id=shop.cart.cart.pk,
                     invoice_number=InvoiceNumber.get_invoice_number(shop.cart.cart.pk),
                     first_name=address_form.cleaned_data['first_name'],
@@ -90,7 +97,7 @@ def confirmation_view(request, shop_id):
                     street=address_form.cleaned_data['street'],
                     city=address_form.cleaned_data['city'],
                     postal_code=address_form.cleaned_data['postal_code'],
-                    email_address=email_form.cleaned_data['email_address'],
+                    email_address=email_address,
                 )
                 order.add_cart_data(shop.cart)
                 order.save()

@@ -5,5 +5,5 @@ from . import models
 
 @admin.register(models.Order)
 class OrderAdmin(ReadOnlyModelAdmin):
-    list_display = ['invoice_number', 'first_name', 'last_name', 'email_address']
+    list_display = ['invoice_number', 'first_name', 'last_name', 'contact']
     search_fields = ['invoice_number', 'last_name', 'email_address']

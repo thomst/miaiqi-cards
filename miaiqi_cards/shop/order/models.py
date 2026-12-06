@@ -1,7 +1,10 @@
 from django.db import models
 
+from ...contact.models import Contact
+
 
 class Order(models.Model):
+    contact = models.ForeignKey(Contact, null=True, on_delete=models.SET_NULL)
     cart_id = models.PositiveBigIntegerField(unique=True)
     cart_data = models.JSONField()
     invoice_number = models.CharField(max_length=255, unique=True)
