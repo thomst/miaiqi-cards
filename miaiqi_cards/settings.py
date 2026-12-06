@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'compressor',
     'colorfield',
     'reorder_items_widget',
+    'mptt',
     'simple_page',
     'miaiqi_cards.website',
     'miaiqi_cards.welcome',
