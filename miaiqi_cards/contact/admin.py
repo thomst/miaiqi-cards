@@ -1,4 +1,5 @@
 from django.contrib import admin
+from miaiqi_cards.utils.readonly_admin import ReadOnlyModelAdmin
 from . import models
 
 
@@ -6,17 +7,6 @@ from . import models
 class ContactAdmin(admin.ModelAdmin):
     list_display = ['title']
     search_fields = ['title']
-
-
-class ReadOnlyModelAdmin(admin.ModelAdmin):
-    def has_add_permission(self, request):
-        return False
-
-    def has_change_permission(self, request, obj=None):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
 
 
 @admin.register(models.Contact)
