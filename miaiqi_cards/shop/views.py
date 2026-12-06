@@ -105,7 +105,10 @@ def confirmation_view(request, shop_id):
         email_task = lambda: async_task(
             send_order_email,
             order.pk,
-            q_options={'ack_failure': True}
+            q_options=dict(
+                ack_failure=True,
+                task_name=f'send_order_email-{order.pk}',
+            )
         )
         transaction.on_commit(email_task)
         return HttpResponse(shop.get_confirmation_html())
