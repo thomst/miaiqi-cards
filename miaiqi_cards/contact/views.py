@@ -28,8 +28,8 @@ def submit_view(request, section_id):
     form = forms.ContactForm(request.POST)
 
     if form.is_valid():
-        contact_data = dict(email_address=form.cleaned_data['email_address'])
-        contact, _ = Contact.objects.get_or_create(**contact_data)
+        email_address = form.cleaned_data['email_address'].lower()
+        contact, _ = Contact.objects.get_or_create(email_address=email_address)
         message = contact.message_set.create(
             subject=form.cleaned_data['subject'],
             body=form.cleaned_data['body']
