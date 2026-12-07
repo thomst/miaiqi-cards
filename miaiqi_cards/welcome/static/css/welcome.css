@@ -37,8 +37,8 @@ section.welcome-section {
 
     h1 {
         font-family: "Albert Sans", sans-serif;
-        font-size: 15vh;
-        font-weight: bold;
+        font-size: 15.5vh;
+        font-weight: 500;
         color: var(--h1-color);
         writing-mode: sideways-lr;
         text-orientation: sideways;
@@ -122,7 +122,7 @@ section.welcome-section {
         h1 {
             flex: 1 1 auto;
             min-width: 0;
-            font-size: 14vw;
+            font-size: 14.5vw;
             width: auto;
             white-space: normal;
             writing-mode: horizontal-tb;
