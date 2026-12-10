@@ -46,8 +46,13 @@
 
         // The button's data-url is requested by post if its data-method is "post" and
         // otherwise by get of the surrounding form.
+        // While loading, the button shows an ellipsis instead of its label. On
+        // success the button is replaced with the shop html; on error the label
+        // is restored.
         #load (button) {
             const url = button.dataset.url;
+            const label = button.value;
+            button.value = '…';
             const request = button.dataset.method === 'post'
                 ? Ajax.post(url, button.closest('form'))
                 : Ajax.get(url);
@@ -55,7 +60,7 @@
                 .then((html) => this.#updateHtml(html))
                 .then((shop) => this.#scrollIntoView(shop))
                 .then((shop) => this.#resetWidgets(shop))
-                .catch(showError);
+                .catch((error) => {button.value = label; showError(error)});
         }
 
         // Scroll the shop into view after it has been updated.
