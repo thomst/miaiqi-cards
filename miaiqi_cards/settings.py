@@ -29,6 +29,7 @@ SECRET_KEY = 'django-insecure-!)e7b6wf--@ui2&m$$$(tsw7b4^ra(@k2y$c)frq-d=@!xu@z1
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
+DEV_MODE = os.getenv('DEV_MODE', 'False') == 'True'
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'miaiqi-cards.de']
 
@@ -97,7 +98,7 @@ WSGI_APPLICATION = 'miaiqi_cards.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-if DEBUG:
+if DEV_MODE:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
