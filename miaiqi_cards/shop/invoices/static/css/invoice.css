@@ -88,7 +88,8 @@ td {
 
 .items th,
 .items td {
-    padding: 1.5mm 2mm;
+    padding: 1mm 2mm;
+    line-height: 1.2;
 }
 
 .items thead {
@@ -109,9 +110,15 @@ td {
 }
 
 .totals {
-    margin-top: 8mm;
+    margin-top: 4mm;
     margin-left: auto;
     width: 55%;
+}
+
+.totals th,
+.totals td {
+    padding: 1mm 2mm;
+    line-height: 1.2;
 }
 
 .totals td {
