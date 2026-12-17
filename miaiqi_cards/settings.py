@@ -178,20 +178,20 @@ COMPRESS_FILTERS = {
 }
 
 # Email
-SHOP_EMAIL = os.environ.get('SHOP_EMAIL', '')
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', '')
+SHOP_EMAIL = os.environ['SHOP_EMAIL']
+DEFAULT_FROM_EMAIL = os.environ['DEFAULT_FROM_EMAIL']
 
 # Django's standard settings for the SMTP account used to send mails.
-if DEBUG:
+if DEV_MODE:
     DEFAULT_EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 else:
     DEFAULT_EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 
+EMAIL_HOST_USER = os.environ['EMAIL_HOST_USER']
+EMAIL_HOST_PASSWORD = os.environ['EMAIL_HOST_PASSWORD']
 EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', DEFAULT_EMAIL_BACKEND)
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'localhost')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', '1') == '1'
 EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', '0') == '1'
 
@@ -202,15 +202,15 @@ CART_MIN_ORDER_AMOUNT = Decimal("6.00")
 
 
 # Invoices and payment details.
-INVOICE_SELLER_NAME = os.environ.get('INVOICE_SELLER_NAME', '')
-INVOICE_SELLER_STREET = os.environ.get('INVOICE_SELLER_STREET', '')
-INVOICE_SELLER_CITY = os.environ.get('INVOICE_SELLER_CITY', '')
-INVOICE_SELLER_ZIP_CODE = os.environ.get('INVOICE_SELLER_ZIP_CODE', '')
-INVOICE_SELLER_COUNTRY_CODE = os.environ.get('INVOICE_SELLER_COUNTRY_CODE', 'DE')
-INVOICE_SELLER_IBAN = os.environ.get('INVOICE_SELLER_IBAN', '')
-INVOICE_SELLER_BIC = os.environ.get('INVOICE_SELLER_BIC', '')
-INVOICE_SELLER_TAX_NUMBER = os.environ.get('INVOICE_SELLER_TAX_NUMBER', '')
-INVOICE_SELLER_EMAIL = os.environ.get('INVOICE_SELLER_EMAIL', '')
+INVOICE_SELLER_NAME = os.environ['INVOICE_SELLER_NAME']
+INVOICE_SELLER_STREET = os.environ['INVOICE_SELLER_STREET']
+INVOICE_SELLER_CITY = os.environ['INVOICE_SELLER_CITY']
+INVOICE_SELLER_ZIP_CODE = os.environ['INVOICE_SELLER_ZIP_CODE']
+INVOICE_SELLER_COUNTRY_CODE = os.environ['INVOICE_SELLER_COUNTRY_CODE']
+INVOICE_SELLER_IBAN = os.environ['INVOICE_SELLER_IBAN']
+INVOICE_SELLER_BIC = os.environ['INVOICE_SELLER_BIC']
+INVOICE_SELLER_TAX_NUMBER = os.environ['INVOICE_SELLER_TAX_NUMBER']
+INVOICE_SELLER_EMAIL = os.environ['INVOICE_SELLER_EMAIL']
 INVOICE_NUMBER_PATTERN = 'SHOP-{year}-{number:0>4}'
 INVOICE_FILENAME_PATTERN = 'Rechnung-{order.invoice_number}.pdf'
 
