@@ -41,7 +41,8 @@ class Invoice:
             country=settings.INVOICE_SELLER_COUNTRY,
             iban=settings.INVOICE_SELLER_IBAN,
             bic=settings.INVOICE_SELLER_BIC,
-            tax_number=settings.INVOICE_SELLER_TAX_NUMBER
+            tax_number=settings.INVOICE_SELLER_TAX_NUMBER,
+            email=settings.INVOICE_SENDER_ADDRESS,
         )
         self.buyer = dict(
             first_name=order.first_name,
