@@ -46,6 +46,6 @@ def send_order_email(order_id):
     )
     message.attach_alternative(html, 'text/html')
     invoice_filename = settings.INVOICE_FILENAME_PATTERN.format(order=order)
-    invoice = Invoice(order)
+    invoice = Invoice(order, qr_data_uri)
     message.attach(invoice_filename, invoice.as_pdf(), 'application/pdf')
     message.send()

@@ -30,7 +30,7 @@ INVOICE_CSS = PACKAGE_DIR / 'static/css/invoice.css'
 
 
 class Invoice:
-    def __init__(self, order):
+    def __init__(self, order, qr_data_uri):
         self.number = order.invoice_number
         self.date = date.today()
         self.seller = dict(
@@ -58,9 +58,11 @@ class Invoice:
         self.shipping = Decimal(order.cart_data['shipping'])
         self.total = Decimal(order.cart_data['total'])
         self.tax_exemption_reason = TAX_EXEMPTION_REASON
+        self.qr_data_uri = qr_data_uri
 
     def as_pdf(self):
-        html = HTML(string=render_to_string(INVOICE_TEMPLATE, {'invoice': self}))
+        context = {'invoice': self, 'qr_data_uri': self.qr_data_uri}
+        html = HTML(string=render_to_string(INVOICE_TEMPLATE, context))
         return html.write_pdf(stylesheets=[CSS(filename=str(INVOICE_CSS))])
 
     def as_xml(self):

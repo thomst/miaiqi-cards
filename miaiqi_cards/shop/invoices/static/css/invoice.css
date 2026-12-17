@@ -136,6 +136,22 @@ td {
     margin-top: 8mm;
 }
 
+.giro-code {
+    border-top: 1px solid #ddd;
+    margin-top: 8mm;
+    padding-top: 2mm;
+}
+
+.giro-code p {
+    margin: 0 0 3mm;
+}
+
+.giro-code img {
+    display: block;
+    height: 25mm;
+    width: 25mm;
+}
+
 footer {
     border-top: 1px solid #222;
     bottom: -22mm;
