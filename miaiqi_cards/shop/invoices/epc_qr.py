@@ -35,7 +35,7 @@ class EPCPayment:
         ))
 
     def as_qr(self):
-        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M)
+        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0)
         qr.add_data(self.as_payload())
         qr.make(fit=True)
         return qr.make_image()
