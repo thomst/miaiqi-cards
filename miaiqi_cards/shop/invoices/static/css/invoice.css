@@ -1,6 +1,6 @@
 @page {
     size: A4;
-    margin: 20mm 20mm 20mm 25mm;
+    margin: 20mm 20mm 35mm 25mm;
 }
 
 body {
@@ -11,7 +11,7 @@ body {
 
 h1 {
     font-size: 16pt;
-    margin: 0 0 8mm;
+    margin: 66mm 0 8mm;
 }
 
 h2 {
@@ -24,8 +24,12 @@ p {
 }
 
 header {
-    margin-bottom: 15mm;
+    height: 28mm;
+    left: 0;
+    position: absolute;
+    right: 0;
     text-align: right;
+    top: 0;
 }
 
 .seller-name {
@@ -33,10 +37,18 @@ header {
     font-weight: bold;
 }
 
+.seller {
+    position: absolute;
+    right: 0;
+    top: 8mm;
+    text-align: right;
+}
+
 .address-block {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12mm;
+    left: 0;
+    position: absolute;
+    top: 25mm;
+    width: 85mm;
 }
 
 .buyer {
@@ -44,6 +56,7 @@ header {
 }
 
 .sender-line {
+    display: inline-block;
     border-bottom: 1px solid #222;
     font-size: 7pt;
     margin-bottom: 3mm;
@@ -62,7 +75,9 @@ td {
 }
 
 .meta {
-    align-self: flex-end;
+    position: absolute;
+    right: 0;
+    top: 40mm;
     width: 70mm;
 }
 
@@ -111,7 +126,7 @@ td {
 
 footer {
     border-top: 1px solid #222;
-    bottom: 0;
+    bottom: -22mm;
     display: flex;
     font-size: 8pt;
     gap: 8mm;
