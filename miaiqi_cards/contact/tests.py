@@ -19,7 +19,7 @@ DATA = dict(email_address='visitor@example.com', subject='Hello', body='A messag
 
 
 @override_settings(
-    CONTACT_RECIPIENT='owner@example.com',
+    SHOP_EMAIL='owner@example.com',
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
 )
 class ContactTests(TestCase):

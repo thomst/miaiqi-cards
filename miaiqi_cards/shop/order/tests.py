@@ -21,12 +21,11 @@ from .orders import generate_email_content, send_order_email
     INVOICE_SELLER_STREET='Seller Street 1',
     INVOICE_SELLER_CITY='Berlin',
     INVOICE_SELLER_ZIP_CODE='10115',
-    INVOICE_SELLER_COUNTRY='DE',
     INVOICE_SELLER_IBAN='DE89370400440532013000',
     INVOICE_SELLER_BIC='COBADEFFXXX',
     INVOICE_SELLER_TAX_NUMBER='123/456/78901',
-    INVOICE_SENDER_ADDRESS='info@example.com',
-    INVOICE_BCC_ADDRESSES='upload@example.com',
+    INVOICE_SELLER_EMAIL='info@example.com',
+    SHOP_EMAIL='shop@example.com',
     PAYMENT_REMITTANCE_PATTERN='MIAIQI-CARDS ORDER {order.invoice_number}',
 )
 class OrderEmailTests(TestCase):
@@ -102,6 +101,8 @@ class OrderEmailTests(TestCase):
 
         message = mail.outbox[0]
         self.assertEqual(message.to, ['updated@example.com'])
+        self.assertEqual(message.bcc, ['shop@example.com'])
+        self.assertEqual(message.reply_to, ['shop@example.com'])
         html, mimetype = message.alternatives[0]
         self.assertEqual(mimetype, 'text/html')
         self.assertIn('Order mail postcard', html)

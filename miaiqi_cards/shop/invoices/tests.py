@@ -107,7 +107,6 @@ class InvoiceNumberTests(TestCase):
     INVOICE_SELLER_STREET='Seller Street 1',
     INVOICE_SELLER_CITY='Berlin',
     INVOICE_SELLER_ZIP_CODE='10115',
-    INVOICE_SELLER_COUNTRY='DE',
     INVOICE_SELLER_IBAN='DE89370400440532013000',
     INVOICE_SELLER_BIC='COBADEFFXXX',
     INVOICE_SELLER_TAX_NUMBER='123/456/78901',
@@ -147,12 +146,12 @@ class InvoiceTests(TestCase):
         return order
 
     def test_as_pdf_returns_pdf_for_order(self):
-        pdf = Invoice(self.create_order()).as_pdf()
+        pdf = Invoice(self.create_order(), 'data:image/png;base64,').as_pdf()
 
         self.assertTrue(pdf.startswith(b'%PDF-'))
 
     def test_as_xml_describes_order_without_vat(self):
-        xml = Invoice(self.create_order()).as_xml().decode()
+        xml = Invoice(self.create_order(), 'data:image/png;base64,').as_xml().decode()
 
         for expected in (
             'TEST-2026-00001', 'Seller Street 1', 'Test Customer', 'Invoice test postcard',
@@ -162,7 +161,7 @@ class InvoiceTests(TestCase):
         self.assertNotIn('RateApplicablePercent', xml)
 
     def test_as_zugferd_pdf_embeds_xml(self):
-        pdf = Invoice(self.create_order()).as_zugferd_pdf()
+        pdf = Invoice(self.create_order(), 'data:image/png;base64,').as_zugferd_pdf()
 
         self.assertTrue(pdf.startswith(b'%PDF-'))
         self.assertIn('factur-x.xml', PdfReader(io.BytesIO(pdf)).attachments)
@@ -172,7 +171,7 @@ class InvoiceTests(TestCase):
         order = self.create_order()
         Postcard.objects.filter(title='Invoice test postcard').update(title='Renamed postcard')
 
-        Invoice(order).as_pdf()
+        Invoice(order, 'data:image/png;base64,').as_pdf()
 
         rendered_html = html_class.call_args.kwargs['string']
         self.assertIn('TEST-2026-00001', rendered_html)

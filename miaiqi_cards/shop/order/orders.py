@@ -34,15 +34,12 @@ def send_order_email(order_id):
     qr_data_uri = payment.as_data_uri()
     html = generate_email_content(order, qr_data_uri)
 
-    sender = settings.INVOICE_SENDER_ADDRESS
-    bcc_addresses = settings.INVOICE_BCC_ADDRESSES.split(',')
     message = EmailMultiAlternatives(
         subject=f'Ihre Bestellung {order.invoice_number}',
         body=strip_tags(html),
-        from_email=sender,
         to=[order.email_address],
-        bcc=[sender] + bcc_addresses,
-        reply_to=[sender],
+        bcc=[settings.SHOP_EMAIL],
+        reply_to=[settings.SHOP_EMAIL],
     )
     message.attach_alternative(html, 'text/html')
     invoice_filename = settings.INVOICE_FILENAME_PATTERN.format(order=order)

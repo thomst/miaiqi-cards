@@ -38,11 +38,11 @@ class Invoice:
             street=settings.INVOICE_SELLER_STREET,
             city=settings.INVOICE_SELLER_CITY,
             zip_code=settings.INVOICE_SELLER_ZIP_CODE,
-            country=settings.INVOICE_SELLER_COUNTRY,
+            country=settings.INVOICE_SELLER_COUNTRY_CODE,
             iban=settings.INVOICE_SELLER_IBAN,
             bic=settings.INVOICE_SELLER_BIC,
             tax_number=settings.INVOICE_SELLER_TAX_NUMBER,
-            email=settings.INVOICE_SENDER_ADDRESS,
+            email=settings.INVOICE_SELLER_EMAIL,
         )
         self.buyer = dict(
             first_name=order.first_name,
