@@ -3,15 +3,22 @@ body {
     color: #222;
     max-width: 640px;
     margin: 0 auto;
+    padding: 24px;
+    line-height: 1.55;
 }
 
 h1 {
-    font-size: 22px;
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 6px 0 12px;
 }
 
 h2 {
     font-size: 17px;
-    margin-top: 24px;
+    background: #f2f7f4;
+    margin: 28px 0 12px;
+    padding: 10px 24px;
+    color: #3f5b50;
 }
 
 table {
@@ -38,4 +45,31 @@ td:last-child, th:last-child {
 .totals .total td {
     font-weight: bold;
     border-bottom: none;
+}
+
+.email-header {
+    background: #f2f7f4;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.email-header .eyebrow {
+    color: #719984;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.email-header .intro {
+    margin-bottom: 0;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+footer {
+    margin-top: 28px;
+    padding-top: 16px;
 }

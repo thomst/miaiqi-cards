@@ -2,12 +2,24 @@
 <html lang="de">
 <head>
     <meta charset="utf-8">
-    <title>Ihre Bestellung {{ invoice_number }}</title>
+    <title>Miaiqi-cards Bestellung</title>
     <style>{{ css|safe }}</style>
 </head>
 <body>
-    <h1>Vielen Dank für Ihre Bestellung!</h1>
-    <p>Ihre Rechnung {{ invoice_number }} finden Sie im Anhang.</p>
+    <header class="email-header">
+        <p class="eyebrow">MIAIQI CARDS</p>
+        <h1>Hallo {{ address.first_name }}! Vielen Dank für Deine Bestellung.</h1>
+        <p class="intro">
+            Wie schön, dass Dir unsere Karten gefallen.</br>
+            Wir freuen uns unsere Freude an Ihnen mit Dir teilen zu können!
+        </p>
+    </header>
+
+    <p>
+        Unten findest Du die Details zu Deiner Bestellung.</br>
+        Und Deine Rechnung haben wir dieser Email angehangen.</br>
+        Sobald Deine Zahlung bei uns eingegangen ist, schicken wir Dir Deine Karten!
+    </p>
 
     <section>
         <h2>Bestellung</h2>
@@ -60,23 +72,35 @@
 
     <section>
         <h2>Lieferadresse</h2>
-        <p>{{ address.first_name }} {{ address.last_name }}</p>
-        <p>{{ address.street }}</p>
-        <p>{{ address.postal_code }} {{ address.city }}</p>
+        <p>
+            {{ address.first_name }} {{ address.last_name }}</br>
+            {{ address.street }}</br>
+            {{ address.postal_code }} {{ address.city }}
+        </p>
     </section>
 
     <section>
         <h2>Zahlung</h2>
         <p>
-            Bitte überweisen Sie {{ cart.total|floatformat:2 }} € unter Angabe von {{ invoice_number }} an:
+            Bitte überweise den Betrag von {{ cart.total|floatformat:2 }} €
+            unter Angabe der Rechnungsnummer: {{ invoice_number }}
         </p>
         <p>
             {{ seller_name }}<br>
             IBAN: {{ seller_iban }}<br>
             BIC: {{ seller_bic }}
         </p>
-        <p>Alternativ können Sie den folgenden QR-Code mit Ihrer Banking-App scannen:</p>
+        <p>Alternativ kannst Du den folgenden QR-Code mit Deiner Banking-App verwenden:</p>
         <img src="{{ qr_data_uri }}" alt="EPC-QR-Code" width="200" height="200">
     </section>
+
+    <footer>
+        <h2>Vielen Dank für Dein Vertrauen.</h2>
+        <p>
+            Wenn Du Fragen hast, sind wir gerne für Dich da.</br>
+            Antworte einfach auf diese Email oder schreib uns an <i>info@miaiqi-cards.de</i>.
+        </p>
+        <p>Herzliche Grüße<br><strong>Dein Miaiqi-Cards-Team</strong></p>
+    </footer>
 </body>
 </html>
