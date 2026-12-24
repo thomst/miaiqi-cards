@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'altcha_django',
     'django_q',
     'cart',
     'compressor',
@@ -116,6 +117,19 @@ else:
             'PORT': os.environ.get('DB_PORT', '3306'),
         }
     }
+
+
+# We use a process independent database cache for the altcha captcha for
+# sufficient replay protection (see altcha.W001).
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+    },
+    "altcha": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "altcha_replay_cache",
+    },
+}
 
 
 # Password validation
@@ -224,3 +238,8 @@ Q_CLUSTER = {
     'timeout': 300,
     'retry': 360,
 }
+
+
+# Altcha Django settings.
+ALTCHA_HMAC_SECRET = os.environ['ALTCHA_HMAC_SECRET']
+ALTCHA_CACHE_ALIAS = "altcha"

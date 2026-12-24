@@ -22,6 +22,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("altcha/", include('altcha_django.urls')),
     path('', include('miaiqi_cards.website.urls')),
     path('', include('miaiqi_cards.postcards.urls')),
     path('', include('miaiqi_cards.shop.urls')),

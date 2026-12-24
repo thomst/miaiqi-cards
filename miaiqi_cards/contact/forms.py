@@ -1,7 +1,8 @@
 from django import forms
+from altcha_django import AltchaField, AltchaMixin
 
 
-class ContactForm(forms.Form):
+class ContactForm(AltchaMixin, forms.Form):
     email_address = forms.EmailField(
         widget=forms.TextInput(attrs={'placeholder': 'Deine Email Adresse'}),
         )
@@ -12,6 +13,10 @@ class ContactForm(forms.Form):
     body = forms.CharField(
         widget=forms.Textarea(attrs={'placeholder': 'Nachricht', 'rows': 8}),
         )
+    captcha = AltchaField(
+        auto="onfocus",
+        display="invisible",
+    )
 
     def clean_subject(self):
         # Line breaks in the subject would allow mail header injection.

@@ -68,4 +68,8 @@ div.contact {
     div.row > div.error {
         border: 2px solid red;
     }
+
+    div.row:has(> div > altcha-widget) {
+        display: none;
+    }
 }
