@@ -3,13 +3,13 @@ import smtplib
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET, require_POST
+from django_q.tasks import async_task
+from django.db import DatabaseError
 
 from .models import ContactSection, Contact
 from .renderers import ContactRenderer
 from . import forms
 from . import email
-from django_q.tasks import async_task
-from django.db import DatabaseError
 
 logger = logging.getLogger(__name__)
 
