@@ -15,7 +15,6 @@ def send_contact_mail(message_id):
     email = EmailMessage(
         subject=message.subject,
         body=message.body,
-        from_email=message.contact.email_address,
         to=[settings.SHOP_EMAIL],
         reply_to=[message.contact.email_address],
     )
