@@ -9,7 +9,7 @@
     }
 
     function request(container, url, data) {
-        fetch(url, data)
+        return fetch(url, data)
         .then(function(response) {
             if (!response.ok) throw new Error(response.statusText);
             return response.text();
@@ -24,11 +24,15 @@
         event.preventDefault();
         const form = event.target;
         const csrftoken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+        const button = form.querySelector('input[type="submit"]');
+        button.value = '…';
         request(form.closest('div.contact'), form.dataset.url, {
             method: 'POST',
             credentials: 'same-origin',
             body: new FormData(form),
             headers: {'X-Requested-With': 'XMLHttpRequest', 'X-CSRFToken': csrftoken}
+        }).finally(function() {
+            button.value = button.defaultValue;
         });
     }
 
