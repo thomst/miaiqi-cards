@@ -1,5 +1,4 @@
 from django.contrib import admin
-from miaiqi_cards.utils.readonly_admin import ReadOnlyModelAdmin
 from . import models
 
 
@@ -10,12 +9,12 @@ class ContactSectionAdmin(admin.ModelAdmin):
 
 
 @admin.register(models.Contact)
-class ContactAdmin(ReadOnlyModelAdmin):
+class ContactAdmin(admin.ModelAdmin):
     list_display = ['email_address']
     search_fields = ['email_address']
 
 
 @admin.register(models.Message)
-class MessageAdmin(ReadOnlyModelAdmin):
+class MessageAdmin(admin.ModelAdmin):
     list_display = ['subject', 'contact']
     search_fields = ['subject', 'contact__email_address']
