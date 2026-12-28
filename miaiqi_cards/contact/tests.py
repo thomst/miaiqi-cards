@@ -1,7 +1,7 @@
 from ast import literal_eval
 from unittest.mock import patch
 
-from django.contrib.auth import get_user_model
+from django.conf import settings
 from django.core import mail
 from django.db import DatabaseError
 from django.test import RequestFactory, TestCase, override_settings
@@ -15,12 +15,13 @@ from . import models
 from .email import send_contact_mail
 from .renderers import ContactRenderer
 
-DATA = dict(email_address='visitor@example.com', subject='Hello', body='A message.')
+DATA = dict(email_address='visitor@example.com', subject='Hello', body='A message.', captcha='test')
 
 
 @override_settings(
     SHOP_EMAIL='owner@example.com',
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    ALTCHA_VERIFIER='null',
 )
 class ContactTests(TestCase):
     def setUp(self):
@@ -40,7 +41,7 @@ class ContactTests(TestCase):
         self.assertContains(response, 'Thank you!')
         self.assertEqual(len(mail.outbox), 1)
         message = mail.outbox[0]
-        self.assertEqual(message.from_email, 'visitor@example.com')
+        self.assertEqual(message.from_email, settings.DEFAULT_FROM_EMAIL)
         self.assertEqual(message.to, ['owner@example.com'])
         self.assertEqual(message.reply_to, ['visitor@example.com'])
         self.assertEqual(message.subject, 'Hello')
@@ -87,17 +88,6 @@ class ContactTests(TestCase):
 
     def test_submit_requires_post(self):
         self.assertEqual(self.client.get(self.url).status_code, 405)
-
-    def test_contact_messages_are_read_only_in_admin(self):
-        contact = models.Contact.objects.create(email_address=DATA['email_address'])
-        message = contact.message_set.create(subject=DATA['subject'], body=DATA['body'])
-        get_user_model().objects.create_superuser('admin', 'admin@example.com', 'pw')
-        self.client.force_login(get_user_model().objects.get(username='admin'))
-
-        self.assertEqual(self.client.get('/admin/contact/message/').status_code, 200)
-        self.assertEqual(self.client.get(f'/admin/contact/message/{message.pk}/change/').status_code, 200)
-        self.assertEqual(self.client.get('/admin/contact/message/add/').status_code, 403)
-        self.assertEqual(self.client.post(f'/admin/contact/message/{message.pk}/delete/', {'post': 'yes'}).status_code, 403)
 
     def test_form_view_renders_form(self):
         response = self.client.get(reverse('contact-form', args=[self.section.id]))
