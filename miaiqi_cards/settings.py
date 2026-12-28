@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'mptt',
     'simple_page',
     'miaiqi_cards.website',
+    'miaiqi_cards.sections',
     'miaiqi_cards.welcome',
     'miaiqi_cards.responsive_image',
     'miaiqi_cards.postcards',
@@ -84,6 +85,9 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
+            'libraries': {
+                'markdown': 'miaiqi_cards.utils.templatetags.markdown',
+            },
         },
     },
 ]

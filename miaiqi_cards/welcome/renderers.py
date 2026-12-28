@@ -1,6 +1,6 @@
 from simple_page import renderers
 from django.shortcuts import get_object_or_404
-from ..website.models import TextSection
+from ..sections.models import TextSection
 from ..postcards.models import GallerySection
 from ..shop.models import ShopSection
 from . import models

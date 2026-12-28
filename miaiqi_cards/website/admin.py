@@ -7,14 +7,3 @@ from . import models
 class MiaiqiCardsPageAdmin(BasePageAdmin):
     list_display = ['title', 'slug']
     search_fields = ['title', 'slug']
-
-
-@admin.register(models.TextSection)
-class TextSectionAdmin(admin.ModelAdmin):
-    list_display = ['title']
-    search_fields = ['title']
-
-
-@admin.register(models.FooterSection)
-class FooterSectionAdmin(admin.ModelAdmin):
-    list_display = ['name']
