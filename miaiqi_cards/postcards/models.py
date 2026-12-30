@@ -13,10 +13,6 @@ class PostcardSetPage:
         self.description = None
         self.homepage = Page.objects.first().resolved_obj
 
-    # We need that for the footer.
-    def get_root(self):
-        return self.homepage
-
 
 class PostcardPage(PostcardSetPage):
     pass
