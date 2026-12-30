@@ -20,9 +20,9 @@ def generate_email_content(order, qr_data_uri):
         'invoice_number': order.invoice_number,
         'css': CSS_PATH.read_text(encoding='utf-8'),
         'qr_data_uri': qr_data_uri,
-        'seller_name': settings.INVOICE_SELLER_NAME,
-        'seller_iban': settings.INVOICE_SELLER_IBAN,
-        'seller_bic': settings.INVOICE_SELLER_BIC,
+        'seller_name': settings.SELLER['name'],
+        'seller_iban': settings.SELLER['iban'],
+        'seller_bic': settings.SELLER['bic'],
     })
 
 

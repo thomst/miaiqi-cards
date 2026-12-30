@@ -19,19 +19,20 @@
 
             <h2>Angaben gemäß § 5 DDG</h2>
             <p>
-                {{ settings.INVOICE_SELLER_NAME }}<br>
-                {{ settings.INVOICE_SELLER_STREET }}<br>
-                {{ settings.INVOICE_SELLER_ZIP_CODE }} {{ settings.INVOICE_SELLER_CITY }}<br>
-                {{ settings.INVOICE_SELLER_COUNTRY }}
+                {{ settings.SELLER.name }}<br>
+                {{ settings.SELLER.street }}<br>
+                {{ settings.SELLER.zip_code }} {{ settings.SELLER.city }}<br>
+                {{ settings.SELLER.country }}
             </p>
 
             <h2>Kontakt</h2>
             <p>
-                Telefon: {{ settings.INVOICE_SELLER_PHONE }}<br>
-                E-Mail: <a href="mailto:{{ settings.INVOICE_SELLER_EMAIL }}">{{ settings.INVOICE_SELLER_EMAIL }}</a>
+                Telefon: {{ settings.SELLER.phone }}<br>
+                E-Mail: <a href="mailto:{{ settings.SELLER.email }}">{{ settings.SELLER.email }}</a>
             </p>
 
             <a href="{% url 'page' %}" class="back-btn" title="Zurück" aria-label="Zurück">&#8249;</a>
+
         </section>
     </main>
 

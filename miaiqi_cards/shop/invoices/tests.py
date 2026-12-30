@@ -103,13 +103,19 @@ class InvoiceNumberTests(TestCase):
 
 @override_settings(
     INVOICE_NUMBER_PATTERN='TEST-{year}-{number:0>5}',
-    INVOICE_SELLER_NAME='Miaiqi Cards',
-    INVOICE_SELLER_STREET='Seller Street 1',
-    INVOICE_SELLER_CITY='Berlin',
-    INVOICE_SELLER_ZIP_CODE='10115',
-    INVOICE_SELLER_IBAN='DE89370400440532013000',
-    INVOICE_SELLER_BIC='COBADEFFXXX',
-    INVOICE_SELLER_TAX_NUMBER='123/456/78901',
+    SELLER=dict(
+        name='Miaiqi Cards',
+        street='Seller Street 1',
+        city='Berlin',
+        zip_code='10115',
+        country='Deutschland',
+        country_code='DE',
+        email='info@example.com',
+        phone='0000000',
+        iban='DE89370400440532013000',
+        bic='COBADEFFXXX',
+        tax_number='123/456/78901',
+    ),
 )
 class InvoiceTests(TestCase):
     def create_cart(self):

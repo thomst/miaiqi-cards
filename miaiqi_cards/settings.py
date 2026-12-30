@@ -219,18 +219,23 @@ CART_SHIPPING_CALCULATOR = "miaiqi_cards.shop.shipping.DefaultShipping"
 CART_MIN_ORDER_AMOUNT = Decimal("6.00")
 
 
+# Seller informations
+SELLER = dict(
+    name=os.environ['SELLER_NAME'],
+    street=os.environ['SELLER_STREET'],
+    city=os.environ['SELLER_CITY'],
+    zip_code=os.environ['SELLER_ZIP_CODE'],
+    country=os.environ['SELLER_COUNTRY'],
+    country_code=os.environ['SELLER_COUNTRY_CODE'],
+    email=os.environ['SELLER_EMAIL'],
+    phone=os.environ['SELLER_PHONE'],
+    iban=os.environ['SELLER_IBAN'],
+    bic=os.environ['SELLER_BIC'],
+    tax_number=os.environ['SELLER_TAX_NUMBER'],
+)
+
+
 # Invoices and payment details.
-INVOICE_SELLER_NAME = os.environ['INVOICE_SELLER_NAME']
-INVOICE_SELLER_STREET = os.environ['INVOICE_SELLER_STREET']
-INVOICE_SELLER_CITY = os.environ['INVOICE_SELLER_CITY']
-INVOICE_SELLER_ZIP_CODE = os.environ['INVOICE_SELLER_ZIP_CODE']
-INVOICE_SELLER_COUNTRY = os.environ['INVOICE_SELLER_COUNTRY']
-INVOICE_SELLER_COUNTRY_CODE = os.environ['INVOICE_SELLER_COUNTRY_CODE']
-INVOICE_SELLER_IBAN = os.environ['INVOICE_SELLER_IBAN']
-INVOICE_SELLER_BIC = os.environ['INVOICE_SELLER_BIC']
-INVOICE_SELLER_TAX_NUMBER = os.environ['INVOICE_SELLER_TAX_NUMBER']
-INVOICE_SELLER_EMAIL = os.environ['INVOICE_SELLER_EMAIL']
-INVOICE_SELLER_PHONE = os.environ['INVOICE_SELLER_PHONE']
 INVOICE_NUMBER_PATTERN = 'SHOP-{year}-{number:0>4}'
 INVOICE_FILENAME_PATTERN = 'Rechnung-{order.invoice_number}.pdf'
 

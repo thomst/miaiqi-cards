@@ -33,17 +33,7 @@ class Invoice:
     def __init__(self, order, qr_data_uri):
         self.number = order.invoice_number
         self.date = date.today()
-        self.seller = dict(
-            name=settings.INVOICE_SELLER_NAME,
-            street=settings.INVOICE_SELLER_STREET,
-            city=settings.INVOICE_SELLER_CITY,
-            zip_code=settings.INVOICE_SELLER_ZIP_CODE,
-            country=settings.INVOICE_SELLER_COUNTRY_CODE,
-            iban=settings.INVOICE_SELLER_IBAN,
-            bic=settings.INVOICE_SELLER_BIC,
-            tax_number=settings.INVOICE_SELLER_TAX_NUMBER,
-            email=settings.INVOICE_SELLER_EMAIL,
-        )
+        self.seller = settings.SELLER
         self.buyer = dict(
             first_name=order.first_name,
             last_name=order.last_name,
@@ -80,7 +70,7 @@ class Invoice:
         seller.address.line_one = self.seller['street']
         seller.address.postcode = self.seller['zip_code']
         seller.address.city_name = self.seller['city']
-        seller.address.country_id = self.seller['country']
+        seller.address.country_id = self.seller['country_code']
         seller.tax_registrations.add(TaxRegistration(id=('FC', self.seller['tax_number'])))
 
         buyer = doc.trade.agreement.buyer
