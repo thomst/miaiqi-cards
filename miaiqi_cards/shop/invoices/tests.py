@@ -23,12 +23,12 @@ class InvoiceTemplateTests(SimpleTestCase):
             number='TEST-2026-00001',
             date=date(2026, 11, 29),
             seller=dict(
-                name='Miaiqi Cards', street='Seller Street 1', zip_code='10115', city='Berlin',
+                name='Miaiqi Cards', street='Seller Street 1', postal_code='10115', city='Berlin',
                 country='DE', tax_number='123/456/78901', iban='DE89370400440532013000', bic='COBADEFFXXX',
             ),
             buyer=dict(
                 first_name='Test', last_name='Customer', street='Postcard Street 1',
-                zip_code='20095', city='Hamburg', country='DE',
+                postal_code='20095', city='Hamburg', country='DE',
             ),
             items=[{'product': 'Test postcard', 'quantity': 3, 'unit_price': '2.51', 'total_price': '7.53'}],
             summary=Decimal('7.53'),
@@ -107,7 +107,7 @@ class InvoiceNumberTests(TestCase):
         name='Miaiqi Cards',
         street='Seller Street 1',
         city='Berlin',
-        zip_code='10115',
+        postal_code='10115',
         country='Deutschland',
         country_code='DE',
         email='info@example.com',

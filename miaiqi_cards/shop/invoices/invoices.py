@@ -39,7 +39,7 @@ class Invoice:
             last_name=order.last_name,
             street=order.street,
             city=order.city,
-            zip_code=order.postal_code,
+            postal_code=order.postal_code,
             country=order.country,
         )
         self.items = order.cart_data['items']
@@ -68,7 +68,7 @@ class Invoice:
         seller = doc.trade.agreement.seller
         seller.name = self.seller['name']
         seller.address.line_one = self.seller['street']
-        seller.address.postcode = self.seller['zip_code']
+        seller.address.postcode = self.seller['postal_code']
         seller.address.city_name = self.seller['city']
         seller.address.country_id = self.seller['country_code']
         seller.tax_registrations.add(TaxRegistration(id=('FC', self.seller['tax_number'])))
@@ -76,7 +76,7 @@ class Invoice:
         buyer = doc.trade.agreement.buyer
         buyer.name = f"{self.buyer['first_name']} {self.buyer['last_name']}"
         buyer.address.line_one = self.buyer['street']
-        buyer.address.postcode = self.buyer['zip_code']
+        buyer.address.postcode = self.buyer['postal_code']
         buyer.address.city_name = self.buyer['city']
         buyer.address.country_id = self.buyer['country'] or self.seller['country']
 

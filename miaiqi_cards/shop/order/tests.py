@@ -21,7 +21,7 @@ from .orders import generate_email_content, send_order_email
         name='Miaiqi Cards',
         street='Seller Street 1',
         city='Berlin',
-        zip_code='10115',
+        postal_code='10115',
         country='Deutschland',
         country_code='DE',
         email='info@example.com',

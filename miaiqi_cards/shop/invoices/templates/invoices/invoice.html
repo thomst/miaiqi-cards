@@ -27,12 +27,12 @@
 
     <section class="address-block">
         <p class="sender-line">
-            {{ invoice.seller.name }} · {{ invoice.seller.street }} · {{ invoice.seller.zip_code }} {{ invoice.seller.city }}
+            {{ invoice.seller.name }} · {{ invoice.seller.street }} · {{ invoice.seller.postal_code }} {{ invoice.seller.city }}
         </p>
         <p>
             {{ invoice.buyer.first_name }} {{ invoice.buyer.last_name }}<br>
             {{ invoice.buyer.street }}<br>
-            {{ invoice.buyer.zip_code }} {{ invoice.buyer.city }}
+            {{ invoice.buyer.postal_code }} {{ invoice.buyer.city }}
         </p>
     </section>
 
@@ -100,7 +100,7 @@
             <h2>Kontakt</h2>
             <p>{{ invoice.seller.name }}</p>
             <p>{{ invoice.seller.street }}</p>
-            <p>{{ invoice.seller.zip_code }} {{ invoice.seller.city }}</p>
+            <p>{{ invoice.seller.postal_code }} {{ invoice.seller.city }}</p>
         </div>
         <div>
             <h2>Bankverbindung</h2>
