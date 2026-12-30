@@ -343,7 +343,13 @@ class ShopCartSessionTests(TestCase):
 
 class ProductWidgetTests(TestCase):
     def setUp(self):
-        self.shop = ShopSection.objects.create(title='Test Shop')
+        self.shop = ShopSection.objects.create(
+            title='Test Shop',
+            terms_and_conditions='legal_documents/terms.pdf',
+            privacy_policy='legal_documents/privacy.pdf',
+            cancellation_policy='legal_documents/cancellation.pdf',
+            model_withdrawal_form='legal_documents/withdrawal.pdf',
+        )
         self.page = MiaiqiCardsPage.objects.create(
             title='Home',
             slug='home',
