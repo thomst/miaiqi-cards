@@ -1,16 +1,19 @@
 {% extends 'pages/base_page.html' %}
-{% load compress %}
+{% load compress static solo_tags %}
 
 {% block head %}
     {{ block.super }}
 
-    <title>{{ page.title }}</title>
-    <meta name="description" content="{{ page.description }}" />
-    {% compress css inline %}{{ media.css }}{% endcompress %}
+    <title>Impressum</title>
+    {% compress css inline %}
+        <link rel="stylesheet" href="{% static 'css/info_page.css' %}">
+        <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% endcompress %}
 
 {% endblock %}
 
 {% block content %}
+    {% get_solo 'shop.Shop' as shop %}
 
     <main class="info-page">
         <section>
@@ -19,16 +22,16 @@
 
             <h2>Angaben gemäß § 5 DDG</h2>
             <p>
-                {{ seller.name }}<br>
-                {{ seller.street }}<br>
-                {{ seller.postal_code }} {{ seller.city }}<br>
-                {{ seller.country }}
+                {{ shop.seller.name }}<br>
+                {{ shop.seller.street }}<br>
+                {{ shop.seller.postal_code }} {{ shop.seller.city }}<br>
+                {{ shop.seller.country }}
             </p>
 
             <h2>Kontakt</h2>
             <p>
-                Telefon: {{ seller.phone }}<br>
-                E-Mail: <a href="mailto:{{ seller.email }}">{{ seller.email }}</a>
+                Telefon: {{ shop.seller.phone }}<br>
+                E-Mail: <a href="mailto:{{ shop.seller.email }}">{{ shop.seller.email }}</a>
             </p>
 
             <a href="{% url 'page' %}" class="back-btn" title="Zurück" aria-label="Zurück">&#8249;</a>

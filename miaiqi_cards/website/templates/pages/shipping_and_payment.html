@@ -1,12 +1,14 @@
 {% extends 'pages/base_page.html' %}
-{% load compress %}
+{% load compress static %}
 
 {% block head %}
     {{ block.super }}
 
-    <title>{{ page.title }}</title>
-    <meta name="description" content="{{ page.description }}" />
-    {% compress css inline %}{{ media.css }}{% endcompress %}
+    <title>Versand und Zahlung</title>
+    {% compress css inline %}
+        <link rel="stylesheet" href="{% static 'css/info_page.css' %}">
+        <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% endcompress %}
 
 {% endblock %}
 

@@ -24,19 +24,3 @@ class MiaiqiCardsPage(Page):
 
     def get_absolute_url(self):
         return reverse('page')
-
-
-class Impressum(Page):
-    class Meta:
-        proxy = True
-
-    def get_absolute_url(self):
-        return reverse('info-page', kwargs={'slug': self.slug})
-
-
-class ShippingAndPayment(Page):
-    class Meta:
-        proxy = True
-
-    def get_absolute_url(self):
-        return reverse('info-page', kwargs={'slug': self.slug})
