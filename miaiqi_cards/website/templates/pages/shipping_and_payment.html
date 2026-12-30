@@ -1,0 +1,45 @@
+{% extends 'pages/base_page.html' %}
+{% load compress %}
+
+{% block head %}
+    {{ block.super }}
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}" />
+    {% compress css inline %}{{ media.css }}{% endcompress %}
+
+{% endblock %}
+
+{% block content %}
+
+    <main class="info-page">
+        <section>
+
+            <h1>Versand und Zahlung</h1>
+
+            <h2>Versand</h2>
+            <p>
+                Die Lieferung erfolgt innerhalb von 3-5 Werktagen nach Zahlungseingang.<br>
+                Versandkosten betragen in der Regel 2 Euro.<br>
+                Bei sehr großen Bestellungen können abweichende Versandkosten anfallen.
+            </p>
+
+            <h2>Zahlung</h2>
+            <p>
+                Derzeit bieten wir ausschließlich die Zahlung per Überweisung an.<br>
+                Wir bitten um Verständnis.
+            </p>
+
+            <a href="{% url 'page' %}" class="back-btn" title="Zurück" aria-label="Zurück">&#8249;</a>
+
+        </section>
+    </main>
+
+
+    <footer>
+        {% for section in regions.footer.sections %}
+            {% include section %}
+        {% endfor %}
+    </footer>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+main.info-page {
+    & > section {
+        min-height: 100vh;
+        padding: 6vh 6vw;
+        margin: 0 auto;
+        color: var(--dark-color);
+        line-height: 1.6;
+    }
+    h1 {
+        margin: 0 0 3vh;
+    }
+    h2 {
+        margin: 3vh 0 1vh;
+        font-size: 1.1em;
+    }
+    p {
+        margin: 0;
+    }
+    a.back-btn {
+        margin-top: 6vh;
+        width: 8vh;
+        height: 8vh;
+        font-size: 6vh;
+        box-sizing: border-box;
+        padding: 0 0 1.2vh;
+        border-radius: 50%;
+        border: 2px solid var(--not-so-dark-color);
+        background: var(--background-color);
+        color: var(--not-so-dark-color);
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+
+        &:hover {
+            background: var(--light-color);
+            text-decoration: none;
+        }
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+
+}

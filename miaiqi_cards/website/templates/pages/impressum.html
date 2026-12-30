@@ -1,0 +1,44 @@
+{% extends 'pages/base_page.html' %}
+{% load compress %}
+
+{% block head %}
+    {{ block.super }}
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}" />
+    {% compress css inline %}{{ media.css }}{% endcompress %}
+
+{% endblock %}
+
+{% block content %}
+
+    <main class="info-page">
+        <section>
+
+            <h1>Impressum</h1>
+
+            <h2>Angaben gemäß § 5 DDG</h2>
+            <p>
+                {{ settings.INVOICE_SELLER_NAME }}<br>
+                {{ settings.INVOICE_SELLER_STREET }}<br>
+                {{ settings.INVOICE_SELLER_ZIP_CODE }} {{ settings.INVOICE_SELLER_CITY }}<br>
+                {{ settings.INVOICE_SELLER_COUNTRY }}
+            </p>
+
+            <h2>Kontakt</h2>
+            <p>
+                Telefon: {{ settings.INVOICE_SELLER_PHONE }}<br>
+                E-Mail: <a href="mailto:{{ settings.INVOICE_SELLER_EMAIL }}">{{ settings.INVOICE_SELLER_EMAIL }}</a>
+            </p>
+
+            <a href="{% url 'page' %}" class="back-btn" title="Zurück" aria-label="Zurück">&#8249;</a>
+        </section>
+    </main>
+
+    <footer>
+        {% for section in regions.footer.sections %}
+            {% include section %}
+        {% endfor %}
+    </footer>
+
+{% endblock %}

@@ -42,3 +42,28 @@ class MiaiqiCardsPage(Page):
 
     def get_absolute_url(self):
         return reverse('page')
+
+
+class InfoPageMixin:
+    REGIONS = [
+        ('main', 'Main Region'),
+        ('footer', 'Footer'),
+    ]
+    REGION_SECTIONS = {
+        'main': None,
+        'footer': [FooterSection],
+    }
+
+    class Meta:
+        proxy = True
+
+    def get_absolute_url(self):
+        return reverse('info-page', kwargs={'slug': self.slug})
+
+
+class Impressum(InfoPageMixin, Page):
+    pass
+
+
+class ShippingAndPayment(InfoPageMixin, Page):
+    pass
