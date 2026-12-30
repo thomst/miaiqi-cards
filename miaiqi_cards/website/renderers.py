@@ -26,5 +26,5 @@ class ShippingAndPaymentRenderer(renderers.PageRenderer):
 class ImpressumRenderer(ShippingAndPaymentRenderer):
     def get_context_data(self):
         context = super().get_context_data()
-        context['settings'] = settings
+        context['seller'] = settings.SELLER
         return context

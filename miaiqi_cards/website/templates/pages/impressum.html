@@ -19,16 +19,16 @@
 
             <h2>Angaben gemäß § 5 DDG</h2>
             <p>
-                {{ settings.SELLER.name }}<br>
-                {{ settings.SELLER.street }}<br>
-                {{ settings.SELLER.postal_code }} {{ settings.SELLER.city }}<br>
-                {{ settings.SELLER.country }}
+                {{ seller.name }}<br>
+                {{ seller.street }}<br>
+                {{ seller.postal_code }} {{ seller.city }}<br>
+                {{ seller.country }}
             </p>
 
             <h2>Kontakt</h2>
             <p>
-                Telefon: {{ settings.SELLER.phone }}<br>
-                E-Mail: <a href="mailto:{{ settings.SELLER.email }}">{{ settings.SELLER.email }}</a>
+                Telefon: {{ seller.phone }}<br>
+                E-Mail: <a href="mailto:{{ seller.email }}">{{ seller.email }}</a>
             </p>
 
             <a href="{% url 'page' %}" class="back-btn" title="Zurück" aria-label="Zurück">&#8249;</a>
