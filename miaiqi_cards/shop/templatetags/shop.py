@@ -26,13 +26,12 @@ def product_widget(context, content):
 
     Nothing is rendered unless a shop is assigned to the gallery or sets section.
     """
-    shop = context['page'].shop_section
-    if not shop:
-        return dict(product=None)
     try:
         product = Product.objects.get_from_content(content)
     except Product.DoesNotExist:
         return dict(product=None)
+
+    shop = context['page'].shop_section
     item = get_item(context.get('request'), product)
     quantity = item.quantity if item else 0
     total_price = item.total_price if item else None

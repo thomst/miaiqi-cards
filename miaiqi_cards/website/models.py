@@ -32,10 +32,6 @@ class MiaiqiCardsPage(Page):
     def shop_section(self):
         return self.get_section(ShopSection)
 
-    @property
-    def contact_section(self):
-        return self.get_section(ContactSection)
-
     def get_absolute_url(self):
         return reverse('page')
 

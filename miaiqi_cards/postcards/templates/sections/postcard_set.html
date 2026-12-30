@@ -10,7 +10,7 @@
             {% postcard_url section postcard url_params as postcard_href %}
             <figure>
                 <div>
-                    {% if page.shop_section %}{% product_widget postcard %}{% endif %}
+                    {% if page.is_root_node %}{% product_widget postcard %}{% endif %}
                     <a href="{{ postcard_href }}">
                         <img
                             class="postcard"

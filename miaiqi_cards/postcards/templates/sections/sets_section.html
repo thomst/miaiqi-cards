@@ -7,7 +7,7 @@
             {% url 'postcard_set' section.slug postcard_set.slug as set_href %}
             <div class="postcard-set">
                 <div>
-                    {% if page.shop_section %}{% product_widget postcard_set %}{% endif %}
+                    {% if page.is_root_node %}{% product_widget postcard_set %}{% endif %}
                     <a href="{{ set_href }}">
                         {% postcards_grid postcard_set.postcards.all as postcards %}
                         <div class="postcard-stack" style="--count: {{ postcards|length }};">

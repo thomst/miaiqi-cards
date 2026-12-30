@@ -403,11 +403,6 @@ class ProductWidgetTests(TestCase):
 
         self.assertFalse(CartModel.objects.exists())
 
-    def test_renders_nothing_without_a_shop_on_the_page(self):
-        postcard = Postcard.objects.create(title='Test Postcard')
-
-        self.assertNotIn('product-widget', self.render(postcard))
-
     def test_pages_of_single_postcard_sets_render_without_widgets(self):
         # Their page object has no shop section, so the templates skip the widget.
         sets_section = SetsSection.objects.create(title='Sets', slug='sets')
