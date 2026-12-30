@@ -23,7 +23,13 @@ class ShippingAndPaymentRenderer(renderers.PageRenderer):
 
 
 @renderers.register(models.Impressum)
-class ImpressumRenderer(ShippingAndPaymentRenderer):
+class ImpressumRenderer(renderers.PageRenderer):
+    class Media:
+        css = dict(all=[
+            'css/info_page.css',
+            'css/footer.css',
+            ])
+
     def get_context_data(self):
         context = super().get_context_data()
         context['seller'] = settings.SELLER
