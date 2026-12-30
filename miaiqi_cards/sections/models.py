@@ -8,11 +8,3 @@ class TextSection(Section):
 
     def __str__(self):
         return self.title
-
-
-class FooterSection(Section):
-    name = models.CharField(max_length=100, blank=True)
-    body = models.TextField(blank=True)
-
-    def __str__(self):
-        return self.name

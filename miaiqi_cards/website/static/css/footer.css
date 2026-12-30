@@ -10,6 +10,15 @@ footer {
     border-top: solid 1px var(--light-color);
     padding: 5vh 12vw;
 
+    h3 {
+        font-weight: normal;
+        margin-bottom: 1vh;
+    }
+
+    a {
+        font-style: italic;
+    }
+
     @media screen and (max-width: 680px) {
         display: flex;
         flex-direction: column;

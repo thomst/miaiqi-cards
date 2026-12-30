@@ -21,6 +21,6 @@ class Migration(migrations.Migration):
                 'indexes': [],
                 'constraints': [],
             },
-            bases=(miaiqi_cards.website.models.InfoPageMixin, 'simple_page.page'),
+            bases=('simple_page.page',),
         ),
     ]

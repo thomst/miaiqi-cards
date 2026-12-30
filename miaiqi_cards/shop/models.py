@@ -1,6 +1,7 @@
 import csv
 from io import StringIO
 from decimal import Decimal
+from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
@@ -20,6 +21,14 @@ class ShopSection(Section):
     terms_and_conditions = models.FileField(upload_to='legal_documents')
     cancellation_policy = models.FileField(upload_to='legal_documents')
     model_withdrawal_form = models.FileField(upload_to='legal_documents')
+
+    @property
+    def seller(self):
+        return settings.SELLER
+
+    @property
+    def shop_email(self):
+        return settings.SHOP_EMAIL
 
     def __str__(self):
         return self.title

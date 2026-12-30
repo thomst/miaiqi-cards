@@ -36,10 +36,6 @@
         </section>
     </main>
 
-    <footer>
-        {% for section in regions.footer.sections %}
-            {% include section %}
-        {% endfor %}
-    </footer>
+    {% include 'pages/footer.html' %}
 
 {% endblock %}

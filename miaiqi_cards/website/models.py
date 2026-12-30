@@ -2,17 +2,14 @@ from django.db import models
 from django.urls import reverse
 from miaiqi_cards.postcards.models import GallerySection, SetsSection
 from miaiqi_cards.contact.models import ContactSection
-from miaiqi_cards.sections.models import TextSection, FooterSection
+from miaiqi_cards.sections.models import TextSection
 from miaiqi_cards.shop.models import ShopSection
 from miaiqi_cards.welcome.models import WelcomeSection
 from simple_page.models import Page
 
 
 class MiaiqiCardsPage(Page):
-    REGIONS = [
-        ('main', 'Main Region'),
-        ('footer', 'Footer'),
-    ]
+    REGIONS = [('main', 'Main Region')]
     REGION_SECTIONS = {
         'main': [
             WelcomeSection,
@@ -22,7 +19,6 @@ class MiaiqiCardsPage(Page):
             ShopSection,
             ContactSection,
         ],
-        'footer': [FooterSection],
     }
     description = models.TextField(blank=True)
 
@@ -44,16 +40,7 @@ class MiaiqiCardsPage(Page):
         return reverse('page')
 
 
-class InfoPageMixin:
-    REGIONS = [
-        ('main', 'Main Region'),
-        ('footer', 'Footer'),
-    ]
-    REGION_SECTIONS = {
-        'main': None,
-        'footer': [FooterSection],
-    }
-
+class Impressum(Page):
     class Meta:
         proxy = True
 
@@ -61,9 +48,9 @@ class InfoPageMixin:
         return reverse('info-page', kwargs={'slug': self.slug})
 
 
-class Impressum(InfoPageMixin, Page):
-    pass
+class ShippingAndPayment(Page):
+    class Meta:
+        proxy = True
 
-
-class ShippingAndPayment(InfoPageMixin, Page):
-    pass
+    def get_absolute_url(self):
+        return reverse('info-page', kwargs={'slug': self.slug})
