@@ -6,14 +6,16 @@ from miaiqi_cards.responsive_image.models import Image
 
 
 class PostcardSetPage:
-    REGIONS = [
-        ('main', 'Main Region'),
-        ('footer', 'Footer'),
-    ]
+    REGIONS = [('main', 'Main Region')]
+
     def __init__(self):
         self.title = None
         self.description = None
         self.homepage = Page.objects.first().resolved_obj
+
+    # We need that for the footer.
+    def get_root(self):
+        return self.homepage
 
 
 class PostcardPage(PostcardSetPage):

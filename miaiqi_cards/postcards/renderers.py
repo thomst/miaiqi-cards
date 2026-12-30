@@ -33,9 +33,6 @@ class PageMixin:
     def get_main_sections(self):
         return [self.main_section]
 
-    def get_footer_sections(self):
-        return self.page.homepage.footer
-
 
 @renderers.register(models.PostcardSetPage)
 class PostcardSetPageRenderer(PageMixin, renderers.PageRenderer):
