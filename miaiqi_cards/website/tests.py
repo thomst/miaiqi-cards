@@ -1,6 +1,7 @@
 from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 from django.urls import reverse
+from miaiqi_cards.shop.models import Shop
 from miaiqi_cards.website.models import MiaiqiCardsPage
 from miaiqi_cards.postcards.models import (
     GallerySection,
@@ -50,6 +51,12 @@ class PostcardSetModelTest(TestCase):
 
 class PostcardSetPageTest(TestCase):
     def test_non_section_postcard_set_is_rendered(self):
+        Shop.objects.create(
+            terms_and_conditions='legal_documents/terms.pdf',
+            privacy_policy='legal_documents/privacy.pdf',
+            cancellation_policy='legal_documents/cancellation.pdf',
+            model_withdrawal_form='legal_documents/withdrawal.pdf',
+        )
         MiaiqiCardsPage.objects.create(
             title="Home",
             slug="home",

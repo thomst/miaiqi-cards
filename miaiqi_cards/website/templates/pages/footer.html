@@ -1,41 +1,42 @@
+{% load solo_tags %}
+{% get_solo 'shop.Shop' as shop %}
+
 <footer>
-    {% with shop=page.get_root.resolved_obj.shop_section %}
 
-        <div id="contact">
-            <h3>Kontakt</h3>
-            <p>
-                miaiqi-cards.de<br>
-                Telefon: {{ shop.seller.phone }}<br>
-                E-Mail: <a href="mailto:{{ shop.shop_email }}">{{ shop.shop_email }}</a>
-            </p>
-        </div>
+    <div id="contact">
+        <h3>Kontakt</h3>
+        <p>
+            miaiqi-cards.de<br>
+            Telefon: {{ shop.seller.phone }}<br>
+            E-Mail: <a href="mailto:{{ shop.shop_email }}">{{ shop.shop_email }}</a>
+        </p>
+    </div>
 
-        <div id="links">
-            <h3>Links</h3>
-            <p>
-                <a href="{% url 'info-page' 'impressum' %}">Impressum</a><br>
-                <a href="{% url 'info-page' 'shipping_and_payment' %}">Versand & Zahlung</a><br>
-            </p>
-        </div>
+    <div id="links">
+        <h3>Links</h3>
+        <p>
+            <a href="{% url 'info-page' 'impressum' %}">Impressum</a><br>
+            <a href="{% url 'info-page' 'shipping_and_payment' %}">Versand & Zahlung</a><br>
+        </p>
+    </div>
 
 
-        <div id="legal">
-            <h3>Rechtliches</h3>
-            <p>
-                <a href="{{ shop.terms_and_conditions.url }}" target="_blank">AGBs</a><br>
-                <a href="{{ shop.privacy_policy.url }}" target="_blank">Datenschutz</a><br>
-                <a href="{{ shop.cancellation_policy.url }}" target="_blank">Widerrufsbelehrung</a><br>
-                <a href="{{ shop.model_withdrawal_form.url }}" target="_blank">Widerrufsformular</a>
-            </p>
-        </div>
+    <div id="legal">
+        <h3>Rechtliches</h3>
+        <p>
+            <a href="{{ shop.terms_and_conditions.url }}" target="_blank">AGBs</a><br>
+            <a href="{{ shop.privacy_policy.url }}" target="_blank">Datenschutz</a><br>
+            <a href="{{ shop.cancellation_policy.url }}" target="_blank">Widerrufsbelehrung</a><br>
+            <a href="{{ shop.model_withdrawal_form.url }}" target="_blank">Widerrufsformular</a>
+        </p>
+    </div>
 
-        <div id="copyright">
-            <h3>Copyright</h3>
-            <p>
-                &copy; {{ shop.seller.name }}<br>
-                Alle Rechte vorbehalten.
-            </p>
-        </div>
-    {% endwith %}
+    <div id="copyright">
+        <h3>Copyright</h3>
+        <p>
+            &copy; {{ shop.seller.name }}<br>
+            Alle Rechte vorbehalten.
+        </p>
+    </div>
 
 </footer>

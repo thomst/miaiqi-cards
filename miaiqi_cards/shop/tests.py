@@ -19,7 +19,7 @@ from .forms import AddressForm, EmailForm, LegalForm
 from miaiqi_cards.postcards.models import GallerySection, Postcard, PostcardSet, PostcardSetPostcard, SetsSection
 from miaiqi_cards.website.models import MiaiqiCardsPage
 from simple_page.models import PageSection
-from .models import Product, ShopSection
+from .models import Product, Shop, ShopSection
 from .order.models import Order
 from .order.orders import send_order_email
 from .renderers import ShopRenderer
@@ -142,6 +142,8 @@ class ShopStepsTests(TestCase):
         self.shop = ShopSection.objects.create(
             title='Test Shop',
             description_text='All about **cards**',
+        )
+        self.legal = Shop.objects.create(
             terms_and_conditions='legal_documents/terms.pdf',
             cancellation_policy='legal_documents/cancellation.pdf',
         )
@@ -192,8 +194,8 @@ class ShopStepsTests(TestCase):
         for field in LegalForm():
             self.assertIn(f'name="{field.name}"', html)
             self.assertIn(f'<label for="{field.id_for_label}">', html)
-        self.assertIn(f'href="{self.shop.terms_and_conditions.url}"', html)
-        self.assertIn(f'href="{self.shop.cancellation_policy.url}"', html)
+        self.assertIn(f'href="{self.legal.terms_and_conditions.url}"', html)
+        self.assertIn(f'href="{self.legal.cancellation_policy.url}"', html)
 
     def test_cart_shows_shipping_for_a_nonempty_cart(self):
         request = self.request()
@@ -343,8 +345,8 @@ class ShopCartSessionTests(TestCase):
 
 class ProductWidgetTests(TestCase):
     def setUp(self):
-        self.shop = ShopSection.objects.create(
-            title='Test Shop',
+        self.shop = ShopSection.objects.create(title='Test Shop')
+        Shop.objects.create(
             terms_and_conditions='legal_documents/terms.pdf',
             privacy_policy='legal_documents/privacy.pdf',
             cancellation_policy='legal_documents/cancellation.pdf',
@@ -480,7 +482,7 @@ class UpdateProductTests(TestCase):
             self.assertEqual(update_product(request, shop.pk, product.pk).status_code, 400)
 
 
-class EmailFormTests(SimpleTestCase):
+class EmailFormTests(TestCase):
     def test_matching_emails_are_valid(self):
         form = EmailForm({
             'email_address': 'test@example.com',
@@ -497,12 +499,12 @@ class EmailFormTests(SimpleTestCase):
 
         self.assertFalse(form.is_valid())
         self.assertIn('Die E-Mail-Adressen stimmen nicht überein.', form.errors['repeated_email_address'])
+        Shop.objects.create(
+            terms_and_conditions='legal_documents/terms.pdf',
+            cancellation_policy='legal_documents/cancellation.pdf',
+        )
         html = render_to_string('shop/checkout.html', {
-            'shop': SimpleNamespace(
-                id=1,
-                terms_and_conditions=SimpleNamespace(url='/terms.pdf'),
-                cancellation_policy=SimpleNamespace(url='/cancellation.pdf'),
-            ),
+            'shop': SimpleNamespace(id=1),
             'address_form': AddressForm(),
             'email_form': form,
             'legal_form': LegalForm(),

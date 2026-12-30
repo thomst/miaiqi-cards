@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'altcha_django',
+    'solo',
     'django_q',
     'cart',
     'compressor',
@@ -134,6 +135,9 @@ CACHES = {
         "LOCATION": "altcha_replay_cache",
     },
 }
+
+# Solo cache configuration.
+SOLO_CACHE = "default"
 
 
 # Password validation

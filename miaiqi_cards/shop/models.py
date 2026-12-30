@@ -1,6 +1,7 @@
 import csv
 from io import StringIO
 from decimal import Decimal
+from solo.models import SingletonModel
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -10,13 +11,7 @@ from simple_page.models import Section
 from miaiqi_cards.postcards.models import Postcard, PostcardSet
 
 
-class ShopSection(Section):
-    title = models.CharField(max_length=100)
-    description_text = models.TextField()
-    order_text = models.TextField(blank=True)
-    checkout_text = models.TextField(blank=True)
-    confirmation_text = models.TextField(blank=True)
-
+class Shop(SingletonModel):
     privacy_policy = models.FileField(upload_to='legal_documents')
     terms_and_conditions = models.FileField(upload_to='legal_documents')
     cancellation_policy = models.FileField(upload_to='legal_documents')
@@ -29,6 +24,14 @@ class ShopSection(Section):
     @property
     def shop_email(self):
         return settings.SHOP_EMAIL
+
+
+class ShopSection(Section):
+    title = models.CharField(max_length=100)
+    description_text = models.TextField()
+    order_text = models.TextField(blank=True)
+    checkout_text = models.TextField(blank=True)
+    confirmation_text = models.TextField(blank=True)
 
     def __str__(self):
         return self.title
