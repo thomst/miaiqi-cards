@@ -11,7 +11,7 @@ class PostcardSetPage:
     def __init__(self):
         self.title = None
         self.description = None
-        self.homepage = Page.objects.first().resolved_obj
+        self.homepage = Page.objects.select_subclasses().first()
 
 
 class PostcardPage(PostcardSetPage):

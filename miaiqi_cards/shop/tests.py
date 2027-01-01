@@ -355,7 +355,6 @@ class ProductWidgetTests(TestCase):
         self.page = MiaiqiCardsPage.objects.create(
             title='Home',
             slug='home',
-            page_type=ContentType.objects.get_for_model(MiaiqiCardsPage),
         )
 
     def add_shop_to_page(self):

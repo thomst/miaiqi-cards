@@ -41,7 +41,7 @@ class WelcomeRenderer(renderers.SectionRenderer):
 
     def get_nav_links(self):
         links = dict()
-        for section in self.page.main.select_subclasses():
+        for section in self.page.main_sections:
             if isinstance(section, TextSection) and 'title_link' not in links:
                 links['title_link'] = section
             elif isinstance(section, GallerySection) and 'image_link' not in links:

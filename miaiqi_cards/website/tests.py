@@ -60,7 +60,6 @@ class PostcardSetPageTest(TestCase):
         MiaiqiCardsPage.objects.create(
             title="Home",
             slug="home",
-            page_type=ContentType.objects.get_for_model(MiaiqiCardsPage),
         )
         postcard_set = PostcardSet.objects.create(
             title="Cards",
